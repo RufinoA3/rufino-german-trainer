@@ -1,0 +1,2007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Rufino German Vocabulary Trainer</title>
+<meta name="description" content="Rufino German Vocabulary Trainer - single-file GitHub Pages version v26">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{padding:.75rem 0;max-width:640px;margin:0 auto}
+.hdr{text-align:center;margin-bottom:.75rem}
+.hdr h2{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.hdr p{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.tabs{display:flex;gap:5px;margin-bottom:.75rem}
+.tab{flex:1;padding:7px 2px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);font-size:11px;color:var(--color-text-secondary);cursor:pointer;text-align:center;transition:all .15s}
+.tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-primary)}
+.badge{display:inline-block;background:#FCEBEB;color:#A32D2D;border-radius:10px;font-size:10px;padding:1px 5px;margin-left:3px;font-weight:500}
+.selectors{display:flex;gap:7px;margin-bottom:.7rem}
+.sg{flex:1}
+.sl{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+select{width:100%;padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;cursor:pointer;outline:none}
+select:focus{border-color:var(--color-border-primary)}
+.lvl-bar{margin-bottom:.7rem}
+.lvl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11px;color:var(--color-text-secondary)}
+.lvls{display:flex;gap:4px}
+.pip{flex:1;height:6px;border-radius:3px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:all .15s}
+.pip.done{background:#639922}.pip.active{background:#378ADD}.pip.locked{opacity:.35;cursor:default}
+.stats{display:flex;gap:5px;margin-bottom:.7rem}
+.stat{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px;text-align:center}
+.sv{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.sl2{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.pgwrap{margin-bottom:.6rem}
+.pgtop{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary);margin-bottom:3px}
+.pgbar{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.pgfill{height:100%;background:#378ADD;border-radius:3px;transition:width .3s}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem 1.1rem;text-align:center;margin-bottom:.7rem}
+.wl{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.wd{font-size:26px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.ws{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:.7rem}
+.ob{padding:9px 7px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);font-size:12px;color:var(--color-text-primary);cursor:pointer;transition:all .15s;line-height:1.3;text-align:center}
+.ob:hover:not(:disabled){background:var(--color-background-secondary)}
+.ob.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ob.wrong{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+.ob:disabled{cursor:default}
+.irow{display:flex;gap:7px;margin-bottom:.7rem}
+.irow input{flex:1;padding:8px 11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);outline:none}
+.irow input:focus{border-color:var(--color-border-primary)}
+.irow input.correct{border-color:#639922;background:#EAF3DE;color:#27500A}
+.irow input.wrong{border-color:#A32D2D;background:#FCEBEB;color:#501313}
+.sbtn{padding:8px 13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:var(--color-background-secondary)}
+.hint{font-size:11px;color:var(--color-text-tertiary);margin-bottom:.5rem}
+.fb{font-size:12px;margin-bottom:.7rem;padding:8px 11px;border-radius:var(--border-radius-md);text-align:center;min-height:34px;display:flex;align-items:center;justify-content:center}
+.fb.correct{background:#EAF3DE;color:#27500A;border:0.5px solid #639922}
+.fb.wrong{background:#FCEBEB;color:#501313;border:0.5px solid #A32D2D}
+.fb.hidden{visibility:hidden}
+.fb.info{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+.nxt{width:100%;padding:9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;cursor:pointer}
+.nxt:hover{background:var(--color-background-secondary)}
+.lc{text-align:center;padding:1.5rem 1rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.lcicon{font-size:38px;margin-bottom:.3rem}
+.lctitle{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:.2rem}
+.lcsub{font-size:12px;color:var(--color-text-secondary);margin-bottom:.9rem}
+.lcstats{display:flex;gap:7px;justify-content:center;margin-bottom:.9rem}
+.lcst{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 16px;text-align:center}
+.lcsv{font-size:19px;font-weight:500;color:var(--color-text-primary)}
+.lcsl{font-size:10px;color:var(--color-text-tertiary);margin-top:1px}
+.lcbtns{display:flex;gap:7px;justify-content:center}
+.lcb{padding:8px 18px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;cursor:pointer}
+.lcb:hover{background:var(--color-background-secondary)}
+.lcb.pri{background:#EAF3DE;border-color:#639922;color:#27500A;font-weight:500}
+.lcb.pri:hover{background:#C0DD97}
+.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.mtitle{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.rtbtn{padding:5px 11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:11px;cursor:pointer}
+.rtbtn:hover{background:var(--color-background-secondary)}
+.rtbtn:disabled{opacity:.4;cursor:default}
+.mi{display:flex;align-items:center;gap:7px;padding:8px 10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:5px}
+.mw{flex:1}
+.mde{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.men{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.mmc{font-size:10px;background:#FAECE7;color:#993C1D;border-radius:10px;padding:2px 6px;white-space:nowrap}
+.rmb{padding:3px 7px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-tertiary);font-size:14px;cursor:pointer;line-height:1}
+.rmb:hover{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D}
+.empty{text-align:center;padding:2rem 1rem;color:var(--color-text-tertiary);font-size:12px}
+.rtban{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:#FAECE7;border:0.5px solid #D85A30;border-radius:var(--border-radius-md);margin-bottom:.7rem;font-size:11px;color:#4A1B0C}
+.rtban button{padding:2px 8px;border:0.5px solid #D85A30;border-radius:var(--border-radius-md);background:transparent;color:#993C1D;font-size:10px;cursor:pointer}
+.now{text-align:center;padding:1.2rem;color:var(--color-text-secondary);font-size:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg)}
+.lkmsg{text-align:center;padding:1.5rem 1rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.lkmsg p{font-size:12px;color:var(--color-text-secondary);margin-top:.3rem}
+/* Add word panel */
+.addpanel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem;margin-bottom:.7rem}
+.addpanel h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem}
+.aform{display:flex;flex-direction:column;gap:8px}
+.arow{display:flex;gap:7px}
+.arow input,.arow select{flex:1;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;outline:none}
+.arow input:focus,.arow select:focus{border-color:var(--color-border-primary)}
+.bulkbox{width:100%;min-height:120px;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:14px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;line-height:1.35;resize:vertical;outline:none}
+.bulkbox:focus{border-color:#378ADD;box-shadow:0 0 0 4px rgba(55,138,221,.15)}
+.bulkhelp{font-size:11px;color:var(--color-text-tertiary);line-height:1.35}
+.bulk-summary{margin-top:7px;font-size:12px;line-height:1.45}
+.bulk-summary ul{margin:6px 0 0 18px;text-align:left}
+.abtn{padding:8px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;cursor:pointer;white-space:nowrap}
+.abtn:hover{background:var(--color-background-secondary)}
+.abtn.pri{background:#EAF3DE;border-color:#639922;color:#27500A;font-weight:500}
+.abtn.pri:hover{background:#C0DD97}
+.verify-result{padding:9px 12px;border-radius:var(--border-radius-md);font-size:12px;margin-top:4px}
+.verify-result.ok{background:#EAF3DE;color:#27500A;border:0.5px solid #639922}
+.verify-result.err{background:#FCEBEB;color:#501313;border:0.5px solid #A32D2D}
+.verify-result.loading{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary)}
+/* Type-it panel */
+.tsel{display:flex;gap:7px;margin-bottom:.7rem;flex-wrap:wrap}
+.tsg{flex:1;min-width:120px}
+.type-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;text-align:center;margin-bottom:.7rem}
+.type-word{font-size:26px;font-weight:500;color:var(--color-text-primary)}
+.type-hint{font-size:12px;color:var(--color-text-secondary);margin-top:4px}
+.gender-row{display:flex;gap:6px;margin-bottom:.7rem}
+.gBtn{flex:1;padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;cursor:pointer;transition:all .15s}
+.gBtn:hover{background:var(--color-background-secondary)}
+.gBtn.sel{background:#E6F1FB;border-color:#378ADD;color:#0C447C;font-weight:500}
+.gBtn.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.gBtn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+.custom-words-list{margin-top:.5rem}
+.cw-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:4px;background:var(--color-background-primary)}
+.cw-badge{font-size:10px;background:#E6F1FB;color:#0C447C;padding:1px 6px;border-radius:8px}
+
+
+/* ===== v9 Visual polish: clearer borders, modern buttons, mobile-friendly controls ===== */
+:root{
+  --app-accent:#378ADD;
+  --app-accent-2:#4EA3FF;
+  --app-border:#CBD5E1;
+  --app-border-soft:#E5E7EB;
+  --app-shadow:0 8px 22px rgba(15,23,42,.08);
+  --app-shadow-sm:0 3px 10px rgba(15,23,42,.07);
+}
+body{
+  background:linear-gradient(180deg,#F8FBFF 0%,#EEF5FF 100%);
+}
+.app{
+  padding:1rem;
+}
+.hdr{
+  background:rgba(255,255,255,.75);
+  border:1px solid var(--app-border-soft);
+  border-radius:18px;
+  padding:14px 10px;
+  box-shadow:var(--app-shadow-sm);
+}
+.tabs{
+  background:rgba(255,255,255,.75);
+  border:1px solid var(--app-border-soft);
+  border-radius:16px;
+  padding:6px;
+  box-shadow:var(--app-shadow-sm);
+}
+.tab{
+  border:1.5px solid transparent;
+  border-radius:12px;
+  background:transparent;
+  padding:10px 4px;
+  font-weight:600;
+  min-height:40px;
+}
+.tab:hover:not(.active){
+  background:#F1F7FF;
+  border-color:#BBD7F5;
+  transform:translateY(-1px);
+}
+.tab.active{
+  background:linear-gradient(135deg,var(--app-accent),var(--app-accent-2));
+  color:#fff;
+  border-color:var(--app-accent);
+  box-shadow:0 6px 14px rgba(55,138,221,.28);
+}
+.badge{
+  background:#fff;
+  color:#A32D2D;
+  border:1px solid rgba(163,45,45,.25);
+}
+select,
+.arow input,
+.irow input{
+  border:2px solid var(--app-border);
+  border-radius:14px;
+  background:#fff;
+  min-height:42px;
+  box-shadow:0 1px 0 rgba(15,23,42,.03);
+  transition:border-color .18s, box-shadow .18s, transform .18s;
+}
+select:hover,
+.arow input:hover,
+.irow input:hover{
+  border-color:#9CC5EF;
+}
+select:focus,
+.arow input:focus,
+.irow input:focus{
+  border-color:var(--app-accent);
+  box-shadow:0 0 0 4px rgba(55,138,221,.15);
+}
+.selectors,.tsel{
+  background:rgba(255,255,255,.68);
+  border:1px solid var(--app-border-soft);
+  border-radius:16px;
+  padding:10px;
+  box-shadow:var(--app-shadow-sm);
+}
+.sl,.sl2{
+  font-weight:700;
+  letter-spacing:.06em;
+}
+.stat{
+  background:#fff;
+  border:1.5px solid var(--app-border-soft);
+  border-radius:16px;
+  box-shadow:var(--app-shadow-sm);
+  padding:9px 6px;
+}
+.sv{
+  color:#0F172A;
+  font-weight:700;
+}
+.card,.type-card,.addpanel,.lc,.lkmsg,.mi,.cw-item{
+  background:#fff;
+  border:1.5px solid var(--app-border-soft);
+  border-radius:20px;
+  box-shadow:var(--app-shadow);
+}
+.card,.type-card{
+  padding:1.35rem 1rem;
+}
+.wl,.hint{
+  font-weight:700;
+}
+.wd,.type-word{
+  color:#0F172A;
+  letter-spacing:.01em;
+}
+.ob,.sbtn,.nxt,.abtn,.lcb,.rtbtn,.gBtn,.rmb{
+  border:2px solid var(--app-border);
+  border-radius:14px;
+  background:#fff;
+  font-weight:650;
+  box-shadow:0 2px 7px rgba(15,23,42,.05);
+  transition:transform .16s, box-shadow .16s, border-color .16s, background .16s;
+}
+.ob{
+  min-height:54px;
+  padding:12px 10px;
+}
+.ob:hover:not(:disabled),.sbtn:hover,.nxt:hover,.abtn:hover,.lcb:hover,.rtbtn:hover,.gBtn:hover,.rmb:hover{
+  background:#F1F7FF;
+  border-color:var(--app-accent);
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(15,23,42,.10);
+}
+.ob.correct,.irow input.correct,.gBtn.correct{
+  background:#EAF7E4;
+  border-color:#5A9B2F;
+  color:#24520E;
+  box-shadow:0 0 0 4px rgba(99,153,34,.12);
+}
+.ob.wrong,.irow input.wrong,.gBtn.wrong{
+  background:#FDECEC;
+  border-color:#C43A3A;
+  color:#5B1515;
+  box-shadow:0 0 0 4px rgba(196,58,58,.10);
+}
+.gBtn.sel{
+  background:#E8F3FF;
+  border-color:var(--app-accent);
+  color:#0C447C;
+  box-shadow:0 0 0 4px rgba(55,138,221,.13);
+}
+.pgbar,.pip{
+  height:9px;
+  border-radius:999px;
+  border:1px solid #DCE7F3;
+  background:#EAF1F8;
+}
+.pgfill,.pip.active{
+  background:linear-gradient(90deg,var(--app-accent),var(--app-accent-2));
+}
+.pip.done{
+  background:linear-gradient(90deg,#639922,#8CCB4A);
+}
+.fb{
+  border-radius:16px;
+  font-weight:650;
+  box-shadow:var(--app-shadow-sm);
+}
+#diff-sel,#cat-sel,#type-type,#type-cat,#add-type,#add-diff,#add-level{
+  cursor:pointer;
+}
+@media(max-width:520px){
+  .app{padding:.75rem;}
+  .tabs{gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .tab{min-width:92px;flex:0 0 auto;}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);}
+  .ogrid{grid-template-columns:1fr;}
+  .selectors,.tsel,.arow{flex-direction:column;}
+}
+
+
+/* ===== v20 iPhone readability upgrade ===== */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  min-width:0;
+  overflow-x:hidden;
+  font-size:16px;
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.app{
+  width:100%;
+  max-width:720px;
+  padding:clamp(12px,3.5vw,18px);
+}
+.hdr h2{
+  font-size:clamp(22px,6vw,30px);
+  line-height:1.15;
+  font-weight:800;
+}
+.hdr p{
+  font-size:clamp(13px,3.6vw,15px);
+  line-height:1.35;
+}
+.tabs{
+  position:sticky;
+  top:0;
+  z-index:20;
+  gap:8px;
+  margin-bottom:14px;
+  -webkit-overflow-scrolling:touch;
+}
+.tab{
+  font-size:clamp(13px,3.4vw,15px);
+  min-height:48px;
+  padding:12px 10px;
+  white-space:nowrap;
+}
+select,
+.irow input,
+.arow input,
+.bulkbox{
+  font-size:16px !important; /* prevents iPhone Safari auto-zoom */
+}
+select{
+  min-height:50px;
+  padding:12px 14px;
+}
+.sl{
+  font-size:12px;
+  margin-bottom:6px;
+}
+.lvl-top,.pgtop{
+  font-size:13px;
+}
+.stats{
+  gap:8px;
+}
+.stat{
+  min-height:70px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.sv{
+  font-size:clamp(22px,6vw,28px);
+}
+.sl2{
+  font-size:12px;
+}
+.card,.type-card{
+  padding:22px 14px;
+  margin-bottom:14px;
+}
+.wl{
+  font-size:12px;
+  line-height:1.35;
+}
+.wd,.type-word{
+  font-size:clamp(34px,10vw,46px);
+  line-height:1.15;
+  word-break:break-word;
+}
+.ws,.type-hint{
+  font-size:14px;
+  line-height:1.35;
+}
+.hint{
+  font-size:14px;
+  line-height:1.35;
+  margin-bottom:9px;
+}
+.ob{
+  font-size:16px;
+  min-height:64px;
+  padding:15px 12px;
+  line-height:1.35;
+}
+.irow{
+  gap:9px;
+}
+.irow input{
+  min-height:54px;
+  padding:14px;
+}
+.sbtn,.nxt,.abtn,.lcb,.rtbtn,.gBtn{
+  min-height:48px;
+  font-size:15px;
+  padding:12px 14px;
+}
+.fb{
+  font-size:15px;
+  min-height:48px;
+  line-height:1.35;
+}
+.addpanel h3,.mtitle{
+  font-size:17px;
+}
+.bulkhelp,.bulk-summary,.verify-result,.men,.mmc{
+  font-size:13px;
+  line-height:1.4;
+}
+.mi{
+  padding:12px;
+  align-items:flex-start;
+}
+.mde{
+  font-size:16px;
+}
+.men{
+  font-size:14px;
+}
+.rmb{
+  min-width:38px;
+  min-height:38px;
+  font-size:18px;
+}
+@media(max-width:600px){
+  .app{padding:12px;}
+  .hdr{padding:16px 12px;}
+  .tabs{overflow-x:auto;scrollbar-width:none;padding:8px;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{min-width:132px;flex:0 0 auto;}
+  .selectors,.tsel{display:flex;flex-direction:column;gap:10px;padding:12px;}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .stat:last-child:nth-child(odd){grid-column:1 / -1;}
+  .ogrid{grid-template-columns:1fr;gap:10px;}
+  .irow{flex-direction:column;}
+  .irow .sbtn{width:100%;}
+  .arow{flex-direction:column;}
+  .gender-row{gap:8px;}
+  .gBtn{min-height:56px;font-size:17px;}
+  .lcstats{display:grid;grid-template-columns:repeat(3,1fr);}
+  .lcbtns{flex-direction:column;}
+  .mhdr{gap:10px;align-items:flex-start;}
+  .rtbtn{white-space:nowrap;}
+}
+@media(max-width:380px){
+  .tab{min-width:120px;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .wd,.type-word{font-size:34px;}
+  .ob{font-size:15px;}
+}
+
+
+/* v22: iPhone-safe plain text UI, no emoji dependency */
+html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f7ff;color:#111827;}
+.hdr h2{font-family:inherit;font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+.hdr p{font-size:15px;line-height:1.35;}
+.tab,button,select,input{font-family:inherit;}
+.tab{white-space:nowrap;min-height:48px;font-size:16px;font-weight:700;}
+.tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+.tabs .tab{min-width:150px;}
+select,input{font-size:17px!important;line-height:1.3;}
+.wd,.type-word{font-family:inherit;font-weight:800;}
+.sv{font-family:inherit;}
+@media(max-width:560px){.app{padding:18px 14px;max-width:100%;}.hdr{text-align:left}.hdr .hdrbox,.hdr{margin-bottom:18px}.selectors,.tsel,.arow{flex-direction:column}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ogrid{grid-template-columns:1fr}.tab{min-width:142px}.card,.type-card,.addpanel{padding:22px 18px}.ob{font-size:17px;min-height:58px}.nxt,.sbtn,.abtn,.lcb,.rtbtn{font-size:16px;min-height:44px}.sl,.sl2,.wl,.hint{font-size:13px}.wd,.type-word{font-size:30px}.hdr h2{font-size:34px}}
+
+
+/* v23: professional no-emoji interface refinements */
+.hdr,.tabs{backdrop-filter:saturate(1.2) blur(6px)}
+.tabs{top:env(safe-area-inset-top);}
+.tab{text-transform:none;}
+.abtn.pri,.lcb.pri{background:linear-gradient(135deg,#EAF7E4,#F3FAEE);}
+.empty{background:#fff;border:1.5px solid var(--app-border-soft);border-radius:20px;box-shadow:var(--app-shadow-sm);}
+
+/* v24 iPhone interaction fix: no horizontal tab clipping, no emoji UI, reliable touch targets */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;position:sticky;top:0;z-index:50;}
+.tabs .tab,.tab{min-width:0!important;width:100%;overflow:visible;text-overflow:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+button,select,input,textarea{touch-action:manipulation;}
+@media(max-width:560px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;}
+  .tabs .tab,.tab{font-size:15px;min-height:52px;padding:12px 8px;white-space:normal;line-height:1.15;}
+  .hdr h2{font-size:30px;}
+}
+@media(max-width:360px){.tabs .tab,.tab{font-size:14px;padding:10px 6px}.hdr h2{font-size:27px}}
+</style>
+</head>
+<body>
+
+<div class="app">
+<h2 class="sr-only">Rufino German Vocabulary Trainer</h2>
+<div class="hdr"><h2>Rufino German Vocabulary Trainer</h2><p>Version 25 | No-repeat quizzes | Mistake correction</p></div>
+
+<div class="tabs">
+  <button class="tab active" id="tab-mc" onclick="switchTab('multiple-choice')">Multiple choice</button>
+  <button class="tab" id="tab-type" onclick="switchTab('type-it')">Type it</button>
+  <button class="tab" id="tab-add" onclick="switchTab('add-word')">Add word</button>
+  <button class="tab" id="tab-mis" onclick="switchTab('mistakes')">Mistakes <span class="badge" id="mbadge" style="display:none">0</span></button>
+</div>
+
+<!-- QUIZ PANELS (DE to EN and EN to DE) -->
+<div id="quiz-panel">
+  <div class="selectors">
+    <div class="sg"><div class="sl">Direction</div>
+      <select id="quiz-dir" onchange="onQuizDirChange()">
+        <option value="de-to-en">DE → EN</option>
+        <option value="en-to-de">EN → DE</option>
+      </select>
+    </div>
+    <div class="sg"><div class="sl">Difficulty</div>
+      <select id="diff-sel" onchange="onDiffChange()">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+        <option value="expert">Expert</option>
+        <option value="legendary">Legendary</option>
+        <option value="mythical">Mythical</option>
+      </select>
+    </div>
+    <div class="sg"><div class="sl">Category</div>
+      <select id="cat-sel" onchange="onCatChange()"><option value="All">All</option><option value="Nouns">Nouns</option><option value="Verbs">Verbs</option><option value="Adjectives">Adjectives</option><option value="Animals">Animals</option><option value="Sports">Sports</option><option value="Food & Drink">Food & Drink</option><option value="Family">Family</option><option value="Body">Body</option><option value="Technology">Technology</option><option value="Travel">Travel</option><option value="Weather">Weather</option><option value="Nature">Nature</option><option value="Greetings">Greetings</option><option value="Time">Time</option><option value="Professions">Professions</option><option value="Colors">Colors</option><option value="Numbers">Numbers</option><option value="Phrases">Phrases</option><option value="Adverbs & Idioms">Adverbs & Idioms</option><option value="Prepositions">Prepositions</option><option value="Appliances">Appliances</option></select>
+    </div>
+  </div>
+  <div id="lvlbar">
+    <div class="lvl-bar">
+      <div class="lvl-top"><span id="lvllabel">Level 1 of 5</span><span id="lvlreq" style="font-size:11px;color:var(--color-text-tertiary)"></span></div>
+      <div class="lvls" id="lvlrow"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="sc">0</div><div class="sl2">correct</div></div>
+    <div class="stat"><div class="sv" id="tot">0</div><div class="sl2">answered</div></div>
+    <div class="stat"><div class="sv" id="strk">0</div><div class="sl2">streak</div></div>
+    <div class="stat"><div class="sv" id="pct">-</div><div class="sl2">accuracy</div></div>
+    <div class="stat"><div class="sv" id="poolc">-</div><div class="sl2">words</div></div>
+  </div>
+  <div id="rtban" style="display:none" class="rtban"><span id="rtinfo"></span><button onclick="exitRetake()">Exit</button></div>
+  <div id="pgsec" style="display:none">
+    <div class="pgwrap"><div class="pgtop"><span id="pglbl">Q 1 of 10</span><span id="pgsc">0 correct</span></div><div class="pgbar"><div class="pgfill" id="pgfill" style="width:0%"></div></div></div>
+  </div>
+  <div id="qcontent">
+    <div class="card"><div class="wl" id="wlbl">Translate</div><div class="wd" id="wdisp">...</div><div class="ws" id="wsub"></div></div>
+    <div id="mode-de"><p class="hint" id="mc-hint">Choose the correct answer</p><div class="ogrid" id="opts"></div></div>
+    <div id="mode-en" style="display:none"><p class="hint" id="typed-retake-hint">Type the answer exactly as you practiced it</p>
+      <div class="irow"><input type="text" id="gin" placeholder="Enter German word..." onkeydown="if(event.key==='Enter')chkTyped()"/><button class="sbtn" onclick="chkTyped()">Check</button></div>
+    </div>
+    <div class="fb hidden" id="fb"></div>
+    <button class="nxt" id="nxtbtn" onclick="nextWord()" style="display:none">Next word</button>
+  </div>
+  <div id="lc-screen" style="display:none">
+    <div class="lc"><div class="lcicon" id="lcicon"></div><div class="lctitle" id="lctitle"></div><div class="lcsub" id="lcsub"></div>
+      <div class="lcstats"><div class="lcst"><div class="lcsv" id="lcok">0</div><div class="lcsl">correct</div></div><div class="lcst"><div class="lcsv" id="lctot">0</div><div class="lcsl">answered</div></div><div class="lcst"><div class="lcsv" id="lcpct">0%</div><div class="lcsl">accuracy</div></div></div>
+      <div class="lcbtns"><button class="lcb" onclick="retryLvl()">Retry</button><button class="lcb pri" id="lcnxt" onclick="goNextLvl()">Next level</button></div>
+    </div>
+  </div>
+  <div id="locked-screen" style="display:none"><div class="lkmsg"><div class="lctitle">Locked</div><p>Complete the previous level to unlock this one.</p></div></div>
+  <div id="nowords" style="display:none" class="now">No words for this selection.</div>
+</div>
+
+<!-- TYPE-IT PANEL -->
+<div id="type-panel" style="display:none">
+  <div class="tsel">
+    <div class="tsg"><div class="sl">Direction</div>
+      <select id="type-dir" onchange="onTypeDirChange()">
+        <option value="en-to-de">EN → DE</option>
+        <option value="de-to-en">DE → EN</option>
+      </select>
+    </div>
+    <div class="tsg"><div class="sl">Word type</div>
+      <select id="type-type" onchange="onTypeTypeChange()">
+        <option value="Nouns">Nouns</option>
+        <option value="Verbs">Verbs</option>
+        <option value="Adjectives">Adjectives</option>
+        <option value="Phrases">Phrases</option>
+        <option value="Adverbs & Idioms">Adverbs & Idioms</option>
+      </select>
+    </div>
+    <div class="tsg"><div class="sl">Category</div>
+      <select id="type-cat" onchange="onTypeCatChange()"><option value="All">All</option><option value="Nouns">Nouns</option><option value="Verbs">Verbs</option><option value="Adjectives">Adjectives</option><option value="Animals">Animals</option><option value="Sports">Sports</option><option value="Food & Drink">Food & Drink</option><option value="Family">Family</option><option value="Body">Body</option><option value="Technology">Technology</option><option value="Travel">Travel</option><option value="Weather">Weather</option><option value="Nature">Nature</option><option value="Greetings">Greetings</option><option value="Time">Time</option><option value="Professions">Professions</option><option value="Colors">Colors</option><option value="Numbers">Numbers</option><option value="Phrases">Phrases</option><option value="Adverbs & Idioms">Adverbs & Idioms</option><option value="Prepositions">Prepositions</option><option value="Appliances">Appliances</option></select>
+    </div>
+  </div>
+  <div id="type-game" style="display:none">
+    <div class="stats" style="margin-bottom:.7rem">
+      <div class="stat"><div class="sv" id="tsc">0</div><div class="sl2">correct</div></div>
+      <div class="stat"><div class="sv" id="ttot">0</div><div class="sl2">answered</div></div>
+      <div class="stat"><div class="sv" id="tstrk">0</div><div class="sl2">streak</div></div>
+      <div class="stat"><div class="sv" id="tpct">-</div><div class="sl2">accuracy</div></div>
+    </div>
+    <div class="type-card">
+      <div class="wl" id="tlbl">Type the German word</div>
+      <div class="type-word" id="tword"></div>
+      <div class="type-hint" id="thint"></div>
+    </div>
+    <div id="gender-section" style="display:none">
+      <p class="hint">Select the gender</p>
+      <div class="gender-row">
+        <button class="gBtn" id="g-der" onclick="selGender('der')">der</button>
+        <button class="gBtn" id="g-die" onclick="selGender('die')">die</button>
+        <button class="gBtn" id="g-das" onclick="selGender('das')">das</button>
+      </div>
+    </div>
+    <div id="type-input-section">
+      <p class="hint" id="type-input-hint">Type the German word</p>
+      <div class="irow"><input type="text" id="type-gin" placeholder="German word..." onkeydown="if(event.key==='Enter')chkTypeit()"/><button class="sbtn" onclick="chkTypeit()">Check</button></div>
+    </div>
+    <div class="fb hidden" id="tfb"></div>
+    <button class="nxt" id="tnxt" onclick="nextTypeit()" style="display:none">Next word</button>
+  </div>
+  <div id="type-empty" style="display:none" class="now">No words found for this combination.</div>
+</div>
+
+<!-- ADD WORD PANEL -->
+<div id="add-panel" style="display:none">
+  <div class="addpanel">
+    <h3>Add a new German word</h3>
+    <div class="aform">
+      <div class="arow">
+        <input type="text" id="add-de" placeholder="German word (e.g. der Hund)" oninput="autoFillAddFields('de')" />
+        <input type="text" id="add-en" placeholder="English meaning (e.g. dog)" oninput="autoFillAddFields('en')" />
+      </div>
+      <div class="arow">
+        <select id="add-type" onchange="syncAddCategory()">
+          <option value="Nouns">Noun</option>
+          <option value="Verbs">Verb</option>
+          <option value="Adjectives">Adjective</option>
+          <option value="Phrases">Phrase</option>
+          <option value="Adverbs & Idioms">Adverb / Idiom</option>
+          <option value="Prepositions">Preposition</option>
+          <option value="Colors">Color</option>
+          <option value="Numbers">Number</option>
+        </select>
+        <select id="add-category"><option value="All">All</option><option value="Nouns">Nouns</option><option value="Verbs">Verbs</option><option value="Adjectives">Adjectives</option><option value="Animals">Animals</option><option value="Sports">Sports</option><option value="Food & Drink">Food & Drink</option><option value="Family">Family</option><option value="Body">Body</option><option value="Technology">Technology</option><option value="Travel">Travel</option><option value="Weather">Weather</option><option value="Nature">Nature</option><option value="Greetings">Greetings</option><option value="Time">Time</option><option value="Professions">Professions</option><option value="Colors">Colors</option><option value="Numbers">Numbers</option><option value="Phrases">Phrases</option><option value="Adverbs & Idioms">Adverbs & Idioms</option><option value="Prepositions">Prepositions</option><option value="Appliances">Appliances</option></select>
+        <select id="add-diff">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+        <select id="add-level">
+          <option value="1">Level 1</option>
+          <option value="2">Level 2</option>
+          <option value="3">Level 3</option>
+          <option value="4">Level 4</option>
+          <option value="5">Level 5</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button class="abtn pri" onclick="verifyAndAdd()">Verify & Add</button>
+        <span style="font-size:11px;color:var(--color-text-tertiary)">Single word: type either German or English. Known words auto-fill the other side.</span>
+      </div>
+      <div class="bulkhelp" style="margin-top:4px">Bulk add: paste many words below. Best format: <b>der Hund = dog</b>, <b>gehen = to go</b>, or one known word per line. Only words that pass verification will be added.</div>
+      <textarea id="bulk-words" class="bulkbox" placeholder="Paste many words here, one per line:
+der Hund = dog
+die Katze = cat
+gehen = to go
+beautiful = schön"></textarea>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <button class="abtn pri" onclick="bulkVerifyAndAdd()">Bulk Verify & Add</button>
+        <button class="abtn" onclick="document.getElementById('bulk-words').value=''">Clear bulk box</button>
+      </div>
+      <div id="verify-result" style="display:none"></div>
+    </div>
+  </div>
+  <div id="custom-words-section" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Your added words</span>
+      <span id="custom-count" style="font-size:11px;color:var(--color-text-tertiary)"></span>
+    </div>
+    <div id="custom-list" class="custom-words-list"></div>
+  </div>
+</div>
+
+<!-- MISTAKES PANEL -->
+<div id="mistakes-panel" style="display:none">
+  <div class="mhdr"><span class="mtitle" id="mtitle">Your mistakes</span><button class="rtbtn" id="rtall" onclick="startRetake()" disabled>Retake all</button></div>
+  <div id="mlist"></div>
+</div>
+</div>
+
+<script>
+/* Rufino GitHub Pages single HTML v26. Keep as index.html for GitHub Pages. */
+
+const DLVL=['easy','medium','hard','expert','legendary','mythical'];
+const QPL=10;
+const ALLOWED_MISTAKES={easy:5,medium:4,hard:4,expert:3,legendary:2,mythical:1};
+function allowedMistakes(d){return ALLOWED_MISTAKES[d] ?? 4;}
+function requiredCorrect(d){return Math.max(0,QPL-allowedMistakes(d));}
+const DL={easy:"Easy",medium:"Medium",hard:"Hard",expert:"Expert",legendary:"Legendary",mythical:"Mythical"};
+
+const prog={};
+DLVL.forEach(d=>{prog[d]={};for(let i=1;i<=5;i++)prog[d][i]=i===1?'active':'locked';});
+
+let customWords=[];
+try{customWords=JSON.parse(localStorage.getItem('rufinoCustomWords')||'[]')||[];}catch(e){customWords=[];}
+function saveCustomWords(){try{localStorage.setItem('rufinoCustomWords',JSON.stringify(customWords));}catch(e){}}
+
+const VOCAB=[
+{de:"der Hund",en:"dog",b:"Hund",a:"der",d:"easy",c:"Nouns",l:1},
+{de:"die Katze",en:"cat",b:"Katze",a:"die",d:"easy",c:"Nouns",l:1},
+{de:"das Haus",en:"house",b:"Haus",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"das Buch",en:"book",b:"Buch",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"der Mann",en:"man",b:"Mann",a:"der",d:"easy",c:"Nouns",l:1},
+{de:"die Frau",en:"woman",b:"Frau",a:"die",d:"easy",c:"Nouns",l:1},
+{de:"das Kind",en:"child",b:"Kind",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"der Tisch",en:"table",b:"Tisch",a:"der",d:"easy",c:"Nouns",l:1},
+{de:"die Tür",en:"door",b:"Tür",a:"die",d:"easy",c:"Nouns",l:1},
+{de:"das Fenster",en:"window",b:"Fenster",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"der Stuhl",en:"chair",b:"Stuhl",a:"der",d:"easy",c:"Nouns",l:1},
+{de:"das Bett",en:"bed",b:"Bett",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"haben",en:"to have",b:"haben",a:"",d:"easy",c:"Verbs",l:1},
+{de:"sein",en:"to be",b:"sein",a:"",d:"easy",c:"Verbs",l:1},
+{de:"gehen",en:"to go",b:"gehen",a:"",d:"easy",c:"Verbs",l:1},
+{de:"kommen",en:"to come",b:"kommen",a:"",d:"easy",c:"Verbs",l:1},
+{de:"gut",en:"good",b:"gut",a:"",d:"easy",c:"Adjectives",l:1},
+{de:"schlecht",en:"bad",b:"schlecht",a:"",d:"easy",c:"Adjectives",l:1},
+{de:"groß",en:"big / tall",b:"groß",a:"",d:"easy",c:"Adjectives",l:1},
+{de:"klein",en:"small",b:"klein",a:"",d:"easy",c:"Adjectives",l:1},
+{de:"rot",en:"red",b:"rot",a:"",d:"easy",c:"Colors",l:2},
+{de:"blau",en:"blue",b:"blau",a:"",d:"easy",c:"Colors",l:2},
+{de:"grün",en:"green",b:"grün",a:"",d:"easy",c:"Colors",l:2},
+{de:"gelb",en:"yellow",b:"gelb",a:"",d:"easy",c:"Colors",l:2},
+{de:"schwarz",en:"black",b:"schwarz",a:"",d:"easy",c:"Colors",l:2},
+{de:"weiß",en:"white",b:"weiß",a:"",d:"easy",c:"Colors",l:2},
+{de:"grau",en:"grey",b:"grau",a:"",d:"easy",c:"Colors",l:2},
+{de:"braun",en:"brown",b:"braun",a:"",d:"easy",c:"Colors",l:2},
+{de:"rosa",en:"pink",b:"rosa",a:"",d:"easy",c:"Colors",l:2},
+{de:"orange",en:"orange",b:"orange",a:"",d:"easy",c:"Colors",l:2},
+{de:"lila",en:"purple",b:"lila",a:"",d:"easy",c:"Colors",l:2},
+{de:"eins",en:"one",b:"eins",a:"",d:"easy",c:"Numbers",l:2},
+{de:"zwei",en:"two",b:"zwei",a:"",d:"easy",c:"Numbers",l:2},
+{de:"drei",en:"three",b:"drei",a:"",d:"easy",c:"Numbers",l:2},
+{de:"vier",en:"four",b:"vier",a:"",d:"easy",c:"Numbers",l:2},
+{de:"fünf",en:"five",b:"fünf",a:"",d:"easy",c:"Numbers",l:2},
+{de:"sechs",en:"six",b:"sechs",a:"",d:"easy",c:"Numbers",l:2},
+{de:"sieben",en:"seven",b:"sieben",a:"",d:"easy",c:"Numbers",l:2},
+{de:"acht",en:"eight",b:"acht",a:"",d:"easy",c:"Numbers",l:2},
+{de:"neun",en:"nine",b:"neun",a:"",d:"easy",c:"Numbers",l:2},
+{de:"zehn",en:"ten",b:"zehn",a:"",d:"easy",c:"Numbers",l:2},
+{de:"das Wasser",en:"water",b:"Wasser",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"das Brot",en:"bread",b:"Brot",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"die Milch",en:"milk",b:"Milch",a:"die",d:"easy",c:"Food & Drink",l:3},
+{de:"der Kaffee",en:"coffee",b:"Kaffee",a:"der",d:"easy",c:"Food & Drink",l:3},
+{de:"der Tee",en:"tea",b:"Tee",a:"der",d:"easy",c:"Food & Drink",l:3},
+{de:"das Fleisch",en:"meat",b:"Fleisch",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"das Obst",en:"fruit",b:"Obst",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"das Gemüse",en:"vegetables",b:"Gemüse",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"der Käse",en:"cheese",b:"Käse",a:"der",d:"easy",c:"Food & Drink",l:3},
+{de:"das Ei",en:"egg",b:"Ei",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"der Apfel",en:"apple",b:"Apfel",a:"der",d:"easy",c:"Food & Drink",l:3},
+{de:"die Banane",en:"banana",b:"Banane",a:"die",d:"easy",c:"Food & Drink",l:3},
+{de:"das Bier",en:"beer",b:"Bier",a:"das",d:"easy",c:"Food & Drink",l:3},
+{de:"der Wein",en:"wine",b:"Wein",a:"der",d:"easy",c:"Food & Drink",l:3},
+{de:"essen",en:"to eat",b:"essen",a:"",d:"easy",c:"Verbs",l:3},
+{de:"trinken",en:"to drink",b:"trinken",a:"",d:"easy",c:"Verbs",l:3},
+{de:"kochen",en:"to cook",b:"kochen",a:"",d:"easy",c:"Verbs",l:3},
+{de:"sehen",en:"to see",b:"sehen",a:"",d:"easy",c:"Verbs",l:3},
+{de:"hören",en:"to hear",b:"hören",a:"",d:"easy",c:"Verbs",l:3},
+{de:"der Kopf",en:"head",b:"Kopf",a:"der",d:"easy",c:"Body",l:4},
+{de:"das Auge",en:"eye",b:"Auge",a:"das",d:"easy",c:"Body",l:4},
+{de:"die Nase",en:"nose",b:"Nase",a:"die",d:"easy",c:"Body",l:4},
+{de:"der Mund",en:"mouth",b:"Mund",a:"der",d:"easy",c:"Body",l:4},
+{de:"die Hand",en:"hand",b:"Hand",a:"die",d:"easy",c:"Body",l:4},
+{de:"der Fuß",en:"foot",b:"Fuß",a:"der",d:"easy",c:"Body",l:4},
+{de:"das Ohr",en:"ear",b:"Ohr",a:"das",d:"easy",c:"Body",l:4},
+{de:"das Bein",en:"leg",b:"Bein",a:"das",d:"easy",c:"Body",l:4},
+{de:"der Arm",en:"arm",b:"Arm",a:"der",d:"easy",c:"Body",l:4},
+{de:"der Bauch",en:"stomach",b:"Bauch",a:"der",d:"easy",c:"Body",l:4},
+{de:"die Mutter",en:"mother",b:"Mutter",a:"die",d:"easy",c:"Family",l:4},
+{de:"der Vater",en:"father",b:"Vater",a:"der",d:"easy",c:"Family",l:4},
+{de:"der Bruder",en:"brother",b:"Bruder",a:"der",d:"easy",c:"Family",l:4},
+{de:"die Schwester",en:"sister",b:"Schwester",a:"die",d:"easy",c:"Family",l:4},
+{de:"die Großmutter",en:"grandmother",b:"Großmutter",a:"die",d:"easy",c:"Family",l:4},
+{de:"der Großvater",en:"grandfather",b:"Großvater",a:"der",d:"easy",c:"Family",l:4},
+{de:"der Sohn",en:"son",b:"Sohn",a:"der",d:"easy",c:"Family",l:4},
+{de:"die Tochter",en:"daughter",b:"Tochter",a:"die",d:"easy",c:"Family",l:4},
+{de:"schön",en:"beautiful",b:"schön",a:"",d:"easy",c:"Adjectives",l:4},
+{de:"neu",en:"new",b:"neu",a:"",d:"easy",c:"Adjectives",l:4},
+{de:"Hallo",en:"hello",b:"Hallo",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Tschüss",en:"bye",b:"Tschüss",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Danke",en:"thank you",b:"Danke",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Bitte",en:"please / you're welcome",b:"Bitte",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Ja",en:"yes",b:"Ja",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Nein",en:"no",b:"Nein",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Guten Morgen",en:"good morning",b:"Guten Morgen",a:"",d:"easy",c:"Greetings",l:5},
+{de:"Gute Nacht",en:"good night",b:"Gute Nacht",a:"",d:"easy",c:"Greetings",l:5},
+{de:"der Tag",en:"day",b:"Tag",a:"der",d:"easy",c:"Time",l:5},
+{de:"die Nacht",en:"night",b:"Nacht",a:"die",d:"easy",c:"Time",l:5},
+{de:"der Morgen",en:"morning",b:"Morgen",a:"der",d:"easy",c:"Time",l:5},
+{de:"der Abend",en:"evening",b:"Abend",a:"der",d:"easy",c:"Time",l:5},
+{de:"die Woche",en:"week",b:"Woche",a:"die",d:"easy",c:"Time",l:5},
+{de:"der Monat",en:"month",b:"Monat",a:"der",d:"easy",c:"Time",l:5},
+{de:"das Jahr",en:"year",b:"Jahr",a:"das",d:"easy",c:"Time",l:5},
+{de:"heute",en:"today",b:"heute",a:"",d:"easy",c:"Time",l:5},
+{de:"gestern",en:"yesterday",b:"gestern",a:"",d:"easy",c:"Time",l:5},
+{de:"morgen",en:"tomorrow",b:"morgen",a:"",d:"easy",c:"Time",l:5},
+{de:"jetzt",en:"now",b:"jetzt",a:"",d:"easy",c:"Time",l:5},
+{de:"alt",en:"old",b:"alt",a:"",d:"easy",c:"Adjectives",l:5},
+// Animals easy
+{de:"der Vogel",en:"bird",b:"Vogel",a:"der",d:"easy",c:"Animals",l:1},
+{de:"der Fisch",en:"fish",b:"Fisch",a:"der",d:"easy",c:"Animals",l:1},
+{de:"das Pferd",en:"horse",b:"Pferd",a:"das",d:"easy",c:"Animals",l:2},
+{de:"die Kuh",en:"cow",b:"Kuh",a:"die",d:"easy",c:"Animals",l:2},
+{de:"das Schwein",en:"pig",b:"Schwein",a:"das",d:"easy",c:"Animals",l:3},
+{de:"die Maus",en:"mouse",b:"Maus",a:"die",d:"easy",c:"Animals",l:3},
+{de:"der Löwe",en:"lion",b:"Löwe",a:"der",d:"easy",c:"Animals",l:4},
+{de:"der Tiger",en:"tiger",b:"Tiger",a:"der",d:"easy",c:"Animals",l:4},
+{de:"der Elefant",en:"elephant",b:"Elefant",a:"der",d:"easy",c:"Animals",l:5},
+{de:"der Affe",en:"monkey",b:"Affe",a:"der",d:"easy",c:"Animals",l:5},
+// Medium
+{de:"der Bahnhof",en:"train station",b:"Bahnhof",a:"der",d:"medium",c:"Nouns",l:1},
+{de:"das Flugzeug",en:"airplane",b:"Flugzeug",a:"das",d:"medium",c:"Nouns",l:1},
+{de:"der Bus",en:"bus",b:"Bus",a:"der",d:"medium",c:"Nouns",l:1},
+{de:"die U-Bahn",en:"subway",b:"U-Bahn",a:"die",d:"medium",c:"Nouns",l:1},
+{de:"das Fahrrad",en:"bicycle",b:"Fahrrad",a:"das",d:"medium",c:"Nouns",l:1},
+{de:"die Straße",en:"street",b:"Straße",a:"die",d:"medium",c:"Nouns",l:1},
+{de:"die Brücke",en:"bridge",b:"Brücke",a:"die",d:"medium",c:"Nouns",l:1},
+{de:"das Krankenhaus",en:"hospital",b:"Krankenhaus",a:"das",d:"medium",c:"Nouns",l:1},
+{de:"die Apotheke",en:"pharmacy",b:"Apotheke",a:"die",d:"medium",c:"Nouns",l:1},
+{de:"die Bibliothek",en:"library",b:"Bibliothek",a:"die",d:"medium",c:"Nouns",l:1},
+{de:"der Flughafen",en:"airport",b:"Flughafen",a:"der",d:"medium",c:"Nouns",l:1},
+{de:"das Hotel",en:"hotel",b:"Hotel",a:"das",d:"medium",c:"Nouns",l:1},
+{de:"fahren",en:"to drive / travel",b:"fahren",a:"",d:"medium",c:"Verbs",l:1},
+{de:"arbeiten",en:"to work",b:"arbeiten",a:"",d:"medium",c:"Verbs",l:1},
+{de:"sprechen",en:"to speak",b:"sprechen",a:"",d:"medium",c:"Verbs",l:1},
+{de:"lesen",en:"to read",b:"lesen",a:"",d:"medium",c:"Verbs",l:1},
+{de:"schreiben",en:"to write",b:"schreiben",a:"",d:"medium",c:"Verbs",l:1},
+{de:"wohnen",en:"to live / reside",b:"wohnen",a:"",d:"medium",c:"Verbs",l:1},
+{de:"müde",en:"tired",b:"müde",a:"",d:"medium",c:"Adjectives",l:1},
+{de:"lustig",en:"funny",b:"lustig",a:"",d:"medium",c:"Adjectives",l:1},
+{de:"das Geld",en:"money",b:"Geld",a:"das",d:"medium",c:"Nouns",l:2},
+{de:"die Rechnung",en:"bill / invoice",b:"Rechnung",a:"die",d:"medium",c:"Nouns",l:2},
+{de:"der Preis",en:"price",b:"Preis",a:"der",d:"medium",c:"Nouns",l:2},
+{de:"das Geschäft",en:"shop / business",b:"Geschäft",a:"das",d:"medium",c:"Nouns",l:2},
+{de:"der Supermarkt",en:"supermarket",b:"Supermarkt",a:"der",d:"medium",c:"Nouns",l:2},
+{de:"bezahlen",en:"to pay",b:"bezahlen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"verkaufen",en:"to sell",b:"verkaufen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"bestellen",en:"to order",b:"bestellen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"teuer",en:"expensive",b:"teuer",a:"",d:"medium",c:"Adjectives",l:2},
+{de:"billig",en:"cheap",b:"billig",a:"",d:"medium",c:"Adjectives",l:2},
+{de:"kostenlos",en:"free of charge",b:"kostenlos",a:"",d:"medium",c:"Adjectives",l:2},
+{de:"lecker",en:"delicious",b:"lecker",a:"",d:"medium",c:"Adjectives",l:2},
+{de:"frisch",en:"fresh",b:"frisch",a:"",d:"medium",c:"Adjectives",l:2},
+{de:"die Wohnung",en:"apartment",b:"Wohnung",a:"die",d:"medium",c:"Nouns",l:2},
+{de:"das Handy",en:"mobile phone",b:"Handy",a:"das",d:"medium",c:"Nouns",l:2},
+{de:"der Schlüssel",en:"key",b:"Schlüssel",a:"der",d:"medium",c:"Nouns",l:2},
+{de:"die Brille",en:"glasses",b:"Brille",a:"die",d:"medium",c:"Nouns",l:2},
+{de:"froh",en:"happy / glad",b:"froh",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"traurig",en:"sad",b:"traurig",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"wütend",en:"angry",b:"wütend",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"aufgeregt",en:"excited",b:"aufgeregt",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"nervös",en:"nervous",b:"nervös",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"krank",en:"sick / ill",b:"krank",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"gesund",en:"healthy",b:"gesund",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"sauber",en:"clean",b:"sauber",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"schmutzig",en:"dirty",b:"schmutzig",a:"",d:"medium",c:"Adjectives",l:3},
+{de:"die Angst",en:"fear",b:"Angst",a:"die",d:"medium",c:"Nouns",l:3},
+{de:"die Freude",en:"joy",b:"Freude",a:"die",d:"medium",c:"Nouns",l:3},
+{de:"verstehen",en:"to understand",b:"verstehen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"fühlen",en:"to feel",b:"fühlen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"denken",en:"to think",b:"denken",a:"",d:"medium",c:"Verbs",l:3},
+{de:"glauben",en:"to believe",b:"glauben",a:"",d:"medium",c:"Verbs",l:3},
+{de:"brauchen",en:"to need",b:"brauchen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"helfen",en:"to help",b:"helfen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"lachen",en:"to laugh",b:"lachen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"weinen",en:"to cry",b:"weinen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"das Wetter",en:"weather",b:"Wetter",a:"das",d:"medium",c:"Weather",l:4},
+{de:"die Sonne",en:"sun",b:"Sonne",a:"die",d:"medium",c:"Weather",l:4},
+{de:"der Regen",en:"rain",b:"Regen",a:"der",d:"medium",c:"Weather",l:4},
+{de:"der Schnee",en:"snow",b:"Schnee",a:"der",d:"medium",c:"Weather",l:4},
+{de:"der Wind",en:"wind",b:"Wind",a:"der",d:"medium",c:"Weather",l:4},
+{de:"heiß",en:"hot",b:"heiß",a:"",d:"medium",c:"Weather",l:4},
+{de:"kalt",en:"cold",b:"kalt",a:"",d:"medium",c:"Weather",l:4},
+{de:"warm",en:"warm",b:"warm",a:"",d:"medium",c:"Weather",l:4},
+{de:"bewölkt",en:"cloudy",b:"bewölkt",a:"",d:"medium",c:"Weather",l:4},
+{de:"der Berg",en:"mountain",b:"Berg",a:"der",d:"medium",c:"Nature",l:4},
+{de:"der Fluss",en:"river",b:"Fluss",a:"der",d:"medium",c:"Nature",l:4},
+{de:"der Wald",en:"forest",b:"Wald",a:"der",d:"medium",c:"Nature",l:4},
+{de:"das Meer",en:"sea",b:"Meer",a:"das",d:"medium",c:"Nature",l:4},
+{de:"die Blume",en:"flower",b:"Blume",a:"die",d:"medium",c:"Nature",l:4},
+{de:"der Baum",en:"tree",b:"Baum",a:"der",d:"medium",c:"Nature",l:4},
+{de:"regnen",en:"to rain",b:"regnen",a:"",d:"medium",c:"Verbs",l:4},
+{de:"scheinen",en:"to shine",b:"scheinen",a:"",d:"medium",c:"Verbs",l:4},
+{de:"der Arzt",en:"doctor (m)",b:"Arzt",a:"der",d:"medium",c:"Professions",l:5},
+{de:"die Ärztin",en:"doctor (f)",b:"Ärztin",a:"die",d:"medium",c:"Professions",l:5},
+{de:"der Lehrer",en:"teacher (m)",b:"Lehrer",a:"der",d:"medium",c:"Professions",l:5},
+{de:"der Koch",en:"cook / chef",b:"Koch",a:"der",d:"medium",c:"Professions",l:5},
+{de:"der Polizist",en:"police officer",b:"Polizist",a:"der",d:"medium",c:"Professions",l:5},
+{de:"der Ingenieur",en:"engineer",b:"Ingenieur",a:"der",d:"medium",c:"Professions",l:5},
+{de:"der Anwalt",en:"lawyer",b:"Anwalt",a:"der",d:"medium",c:"Professions",l:5},
+{de:"der Pilot",en:"pilot",b:"Pilot",a:"der",d:"medium",c:"Professions",l:5},
+{de:"Wie geht es dir?",en:"How are you? (informal)",b:"Wie geht es dir?",a:"",d:"medium",c:"Phrases",l:5},
+{de:"Entschuldigung",en:"excuse me / sorry",b:"Entschuldigung",a:"",d:"medium",c:"Phrases",l:5},
+{de:"Auf Wiedersehen",en:"goodbye (formal)",b:"Auf Wiedersehen",a:"",d:"medium",c:"Phrases",l:5},
+{de:"Wie viel kostet das?",en:"How much does that cost?",b:"Wie viel kostet das?",a:"",d:"medium",c:"Phrases",l:5},
+{de:"Ich verstehe nicht",en:"I don't understand",b:"Ich verstehe nicht",a:"",d:"medium",c:"Phrases",l:5},
+// Sports medium
+{de:"der Fußball",en:"football / soccer",b:"Fußball",a:"der",d:"medium",c:"Sports",l:1},
+{de:"der Basketball",en:"basketball",b:"Basketball",a:"der",d:"medium",c:"Sports",l:1},
+{de:"das Tennis",en:"tennis",b:"Tennis",a:"das",d:"medium",c:"Sports",l:2},
+{de:"das Schwimmen",en:"swimming",b:"Schwimmen",a:"das",d:"medium",c:"Sports",l:2},
+{de:"das Radfahren",en:"cycling",b:"Radfahren",a:"das",d:"medium",c:"Sports",l:3},
+{de:"der Lauf",en:"run / race",b:"Lauf",a:"der",d:"medium",c:"Sports",l:3},
+{de:"das Boxen",en:"boxing",b:"Boxen",a:"das",d:"medium",c:"Sports",l:4},
+{de:"der Volleyball",en:"volleyball",b:"Volleyball",a:"der",d:"medium",c:"Sports",l:4},
+{de:"das Skifahren",en:"skiing",b:"Skifahren",a:"das",d:"medium",c:"Sports",l:5},
+{de:"der Turnier",en:"tournament",b:"Turnier",a:"der",d:"medium",c:"Sports",l:5},
+// Travel medium
+{de:"der Pass",en:"passport",b:"Pass",a:"der",d:"medium",c:"Travel",l:1},
+{de:"das Ticket",en:"ticket",b:"Ticket",a:"das",d:"medium",c:"Travel",l:1},
+{de:"die Reservierung",en:"reservation",b:"Reservierung",a:"die",d:"medium",c:"Travel",l:2},
+{de:"das Gepäck",en:"luggage",b:"Gepäck",a:"das",d:"medium",c:"Travel",l:2},
+{de:"die Unterkunft",en:"accommodation",b:"Unterkunft",a:"die",d:"medium",c:"Travel",l:3},
+// Hard
+{de:"die Entscheidung",en:"decision",b:"Entscheidung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"die Möglichkeit",en:"possibility",b:"Möglichkeit",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"die Verantwortung",en:"responsibility",b:"Verantwortung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"der Zusammenhang",en:"context / connection",b:"Zusammenhang",a:"der",d:"hard",c:"Nouns",l:1},
+{de:"die Erfahrung",en:"experience",b:"Erfahrung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"die Entwicklung",en:"development",b:"Entwicklung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"die Gesellschaft",en:"society",b:"Gesellschaft",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"die Bedeutung",en:"meaning / significance",b:"Bedeutung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"der Unterschied",en:"difference",b:"Unterschied",a:"der",d:"hard",c:"Nouns",l:1},
+{de:"die Lösung",en:"solution",b:"Lösung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"erklären",en:"to explain",b:"erklären",a:"",d:"hard",c:"Verbs",l:1},
+{de:"entscheiden",en:"to decide",b:"entscheiden",a:"",d:"hard",c:"Verbs",l:1},
+{de:"verbessern",en:"to improve",b:"verbessern",a:"",d:"hard",c:"Verbs",l:1},
+{de:"erreichen",en:"to achieve",b:"erreichen",a:"",d:"hard",c:"Verbs",l:1},
+{de:"gründlich",en:"thorough",b:"gründlich",a:"",d:"hard",c:"Adjectives",l:1},
+{de:"zuverlässig",en:"reliable",b:"zuverlässig",a:"",d:"hard",c:"Adjectives",l:1},
+{de:"nachhaltig",en:"sustainable",b:"nachhaltig",a:"",d:"hard",c:"Adjectives",l:1},
+{de:"neugierig",en:"curious",b:"neugierig",a:"",d:"hard",c:"Adjectives",l:1},
+{de:"vermeiden",en:"to avoid",b:"vermeiden",a:"",d:"hard",c:"Verbs",l:2},
+{de:"bemerken",en:"to notice",b:"bemerken",a:"",d:"hard",c:"Verbs",l:2},
+{de:"vergleichen",en:"to compare",b:"vergleichen",a:"",d:"hard",c:"Verbs",l:2},
+{de:"beschreiben",en:"to describe",b:"beschreiben",a:"",d:"hard",c:"Verbs",l:2},
+{de:"überzeugen",en:"to convince",b:"überzeugen",a:"",d:"hard",c:"Verbs",l:2},
+{de:"aufmerksam",en:"attentive",b:"aufmerksam",a:"",d:"hard",c:"Adjectives",l:2},
+{de:"selbstständig",en:"independent",b:"selbstständig",a:"",d:"hard",c:"Adjectives",l:2},
+{de:"die Grundlage",en:"basis / foundation",b:"Grundlage",a:"die",d:"hard",c:"Nouns",l:2},
+{de:"die Auswirkung",en:"impact / effect",b:"Auswirkung",a:"die",d:"hard",c:"Nouns",l:2},
+{de:"der Einfluss",en:"influence",b:"Einfluss",a:"der",d:"hard",c:"Nouns",l:2},
+{de:"obwohl",en:"although",b:"obwohl",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"während",en:"while / during",b:"während",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"wegen",en:"because of",b:"wegen",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"trotzdem",en:"nevertheless",b:"trotzdem",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"außerdem",en:"furthermore",b:"außerdem",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"innerhalb",en:"within",b:"innerhalb",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"gegenüber",en:"opposite / across from",b:"gegenüber",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"sobald",en:"as soon as",b:"sobald",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"allerdings",en:"however / though",b:"allerdings",a:"",d:"hard",c:"Prepositions",l:3},
+{de:"gleichzeitig",en:"simultaneously",b:"gleichzeitig",a:"",d:"hard",c:"Adjectives",l:3},
+{de:"die Behauptung",en:"claim / assertion",b:"Behauptung",a:"die",d:"hard",c:"Nouns",l:4},
+{de:"das Argument",en:"argument",b:"Argument",a:"das",d:"hard",c:"Nouns",l:4},
+{de:"der Beweis",en:"proof / evidence",b:"Beweis",a:"der",d:"hard",c:"Nouns",l:4},
+{de:"analysieren",en:"to analyse",b:"analysieren",a:"",d:"hard",c:"Verbs",l:4},
+{de:"begründen",en:"to justify",b:"begründen",a:"",d:"hard",c:"Verbs",l:4},
+{de:"grundlegend",en:"fundamental",b:"grundlegend",a:"",d:"hard",c:"Adjectives",l:4},
+{de:"sachlich",en:"factual / objective",b:"sachlich",a:"",d:"hard",c:"Adjectives",l:4},
+{de:"die Anerkennung",en:"recognition",b:"Anerkennung",a:"die",d:"hard",c:"Nouns",l:4},
+{de:"der Widerspruch",en:"contradiction",b:"Widerspruch",a:"der",d:"hard",c:"Nouns",l:4},
+{de:"die Überzeugung",en:"conviction",b:"Überzeugung",a:"die",d:"hard",c:"Nouns",l:4},
+{de:"aufrechterhalten",en:"to maintain / uphold",b:"aufrechterhalten",a:"",d:"hard",c:"Verbs",l:5},
+{de:"widersprechen",en:"to contradict",b:"widersprechen",a:"",d:"hard",c:"Verbs",l:5},
+{de:"auseinandersetzen",en:"to engage with",b:"auseinandersetzen",a:"",d:"hard",c:"Verbs",l:5},
+{de:"berücksichtigen",en:"to take into account",b:"berücksichtigen",a:"",d:"hard",c:"Verbs",l:5},
+{de:"die Wechselwirkung",en:"interaction / reciprocal effect",b:"Wechselwirkung",a:"die",d:"hard",c:"Nouns",l:5},
+{de:"unausweichlich",en:"inevitable",b:"unausweichlich",a:"",d:"hard",c:"Adjectives",l:5},
+{de:"vielschichtig",en:"multi-layered",b:"vielschichtig",a:"",d:"hard",c:"Adjectives",l:5},
+{de:"nichtsdestotrotz",en:"nonetheless",b:"nichtsdestotrotz",a:"",d:"hard",c:"Prepositions",l:5},
+{de:"das Missverhältnis",en:"disproportion",b:"Missverhältnis",a:"das",d:"hard",c:"Nouns",l:5},
+{de:"unverhältnismäßig",en:"disproportionate",b:"unverhältnismäßig",a:"",d:"hard",c:"Adjectives",l:5},
+// Expert
+{de:"die Weltanschauung",en:"worldview",b:"Weltanschauung",a:"die",d:"expert",c:"Nouns",l:1},
+{de:"das Fingerspitzengefühl",en:"tact / intuition",b:"Fingerspitzengefühl",a:"das",d:"expert",c:"Nouns",l:1},
+{de:"die Sehnsucht",en:"longing / yearning",b:"Sehnsucht",a:"die",d:"expert",c:"Nouns",l:1},
+{de:"der Zeitgeist",en:"spirit of the times",b:"Zeitgeist",a:"der",d:"expert",c:"Nouns",l:1},
+{de:"die Schadenfreude",en:"pleasure from others' misfortune",b:"Schadenfreude",a:"die",d:"expert",c:"Nouns",l:1},
+{de:"das Fernweh",en:"wanderlust",b:"Fernweh",a:"das",d:"expert",c:"Nouns",l:1},
+{de:"die Selbstverwirklichung",en:"self-actualization",b:"Selbstverwirklichung",a:"die",d:"expert",c:"Nouns",l:1},
+{de:"unbegreiflich",en:"incomprehensible",b:"unbegreiflich",a:"",d:"expert",c:"Adjectives",l:1},
+{de:"unerschütterlich",en:"unshakeable",b:"unerschütterlich",a:"",d:"expert",c:"Adjectives",l:1},
+{de:"sich fügen",en:"to yield to circumstances",b:"sich fügen",a:"",d:"expert",c:"Verbs",l:1},
+{de:"vergegenwärtigen",en:"to bring to mind",b:"vergegenwärtigen",a:"",d:"expert",c:"Verbs",l:1},
+{de:"es geht mir darum",en:"what I mean / care about is...",b:"es geht mir darum",a:"",d:"expert",c:"Adverbs & Idioms",l:1},
+{de:"unter dem Strich",en:"bottom line",b:"unter dem Strich",a:"",d:"expert",c:"Adverbs & Idioms",l:1},
+{de:"auf Anhieb",en:"straight away / at once",b:"auf Anhieb",a:"",d:"expert",c:"Adverbs & Idioms",l:1},
+{de:"im Großen und Ganzen",en:"by and large",b:"im Großen und Ganzen",a:"",d:"expert",c:"Adverbs & Idioms",l:1},
+// Legendary
+{de:"die Unverfrorenheit",en:"audacity / brazenness",b:"Unverfrorenheit",a:"die",d:"legendary",c:"Nouns",l:1},
+{de:"die Heuchelei",en:"hypocrisy",b:"Heuchelei",a:"die",d:"legendary",c:"Nouns",l:1},
+{de:"die Sehnsucht nach dem Unbekannten",en:"longing for the unknown",b:"Sehnsucht nach dem Unbekannten",a:"die",d:"legendary",c:"Nouns",l:1},
+{de:"unumgänglich",en:"unavoidable / indispensable",b:"unumgänglich",a:"",d:"legendary",c:"Adjectives",l:1},
+{de:"unüberwindlich",en:"insurmountable",b:"unüberwindlich",a:"",d:"legendary",c:"Adjectives",l:1},
+{de:"in Frage stellen",en:"to call into question",b:"in Frage stellen",a:"",d:"legendary",c:"Adverbs & Idioms",l:1},
+{de:"den Nagel auf den Kopf treffen",en:"to hit the nail on the head",b:"den Nagel auf den Kopf treffen",a:"",d:"legendary",c:"Adverbs & Idioms",l:1},
+{de:"um den heißen Brei herumreden",en:"to beat around the bush",b:"um den heißen Brei herumreden",a:"",d:"legendary",c:"Adverbs & Idioms",l:1},
+{de:"jemanden auf den Arm nehmen",en:"to pull someone's leg",b:"jemanden auf den Arm nehmen",a:"",d:"legendary",c:"Adverbs & Idioms",l:1},
+// Mythical
+{de:"die Unbeugsamkeit",en:"inflexibility / stubbornness",b:"Unbeugsamkeit",a:"die",d:"mythical",c:"Nouns",l:1},
+{de:"die Unantastbarkeit",en:"inviolability",b:"Unantastbarkeit",a:"die",d:"mythical",c:"Nouns",l:1},
+{de:"unvermeidlich",en:"unavoidable / inevitable",b:"unvermeidlich",a:"",d:"mythical",c:"Adjectives",l:1},
+{de:"unerschöpflich",en:"inexhaustible",b:"unerschöpflich",a:"",d:"mythical",c:"Adjectives",l:1},
+{de:"das Übel bei der Wurzel packen",en:"to tackle the problem at its root",b:"das Übel bei der Wurzel packen",a:"",d:"mythical",c:"Adverbs & Idioms",l:1},
+{de:"ins Schwarze treffen",en:"to hit the bull's eye",b:"ins Schwarze treffen",a:"",d:"mythical",c:"Adverbs & Idioms",l:1},
+{de:"die Katze aus dem Sack lassen",en:"to let the cat out of the bag",b:"die Katze aus dem Sack lassen",a:"",d:"mythical",c:"Adverbs & Idioms",l:1},
+{de:"das Kind mit dem Bade ausschütten",en:"to throw the baby out with the bathwater",b:"das Kind mit dem Bade ausschütten",a:"",d:"mythical",c:"Adverbs & Idioms",l:1},
+// Added v15 expanded vocabulary
+{de:"der Teller",en:"plate",b:"Teller",a:"der",d:"easy",c:"Food & Drink",l:1},
+{de:"die Tasse",en:"cup",b:"Tasse",a:"die",d:"easy",c:"Food & Drink",l:1},
+{de:"das Glas",en:"glass",b:"Glas",a:"das",d:"easy",c:"Food & Drink",l:1},
+{de:"die Gabel",en:"fork",b:"Gabel",a:"die",d:"easy",c:"Food & Drink",l:1},
+{de:"das Messer",en:"knife",b:"Messer",a:"das",d:"easy",c:"Food & Drink",l:1},
+{de:"der Löffel",en:"spoon",b:"Löffel",a:"der",d:"easy",c:"Food & Drink",l:1},
+{de:"der Reis",en:"rice",b:"Reis",a:"der",d:"easy",c:"Food & Drink",l:2},
+{de:"die Kartoffel",en:"potato",b:"Kartoffel",a:"die",d:"easy",c:"Food & Drink",l:2},
+{de:"der Zucker",en:"sugar",b:"Zucker",a:"der",d:"easy",c:"Food & Drink",l:2},
+{de:"das Salz",en:"salt",b:"Salz",a:"das",d:"easy",c:"Food & Drink",l:2},
+{de:"die Suppe",en:"soup",b:"Suppe",a:"die",d:"easy",c:"Food & Drink",l:2},
+{de:"die Küche",en:"kitchen",b:"Küche",a:"die",d:"easy",c:"Nouns",l:1},
+{de:"das Zimmer",en:"room",b:"Zimmer",a:"das",d:"easy",c:"Nouns",l:1},
+{de:"der Garten",en:"garden",b:"Garten",a:"der",d:"easy",c:"Nouns",l:2},
+{de:"die Schule",en:"school",b:"Schule",a:"die",d:"easy",c:"Nouns",l:2},
+{de:"die Stadt",en:"city",b:"Stadt",a:"die",d:"easy",c:"Nouns",l:2},
+{de:"das Auto",en:"car",b:"Auto",a:"das",d:"easy",c:"Nouns",l:2},
+{de:"der Park",en:"park",b:"Park",a:"der",d:"easy",c:"Nouns",l:3},
+{de:"die Arbeit",en:"work",b:"Arbeit",a:"die",d:"easy",c:"Nouns",l:3},
+{de:"die Lampe",en:"lamp",b:"Lampe",a:"die",d:"easy",c:"Appliances",l:1},
+{de:"der Fernseher",en:"television",b:"Fernseher",a:"der",d:"easy",c:"Appliances",l:1},
+{de:"der Kühlschrank",en:"refrigerator",b:"Kühlschrank",a:"der",d:"easy",c:"Appliances",l:2},
+{de:"die Waschmaschine",en:"washing machine",b:"Waschmaschine",a:"die",d:"easy",c:"Appliances",l:2},
+{de:"der Ofen",en:"oven",b:"Ofen",a:"der",d:"easy",c:"Appliances",l:3},
+{de:"der Staubsauger",en:"vacuum cleaner",b:"Staubsauger",a:"der",d:"easy",c:"Appliances",l:3},
+{de:"machen",en:"to do / make",b:"machen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"sagen",en:"to say",b:"sagen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"fragen",en:"to ask",b:"fragen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"lernen",en:"to learn",b:"lernen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"spielen",en:"to play",b:"spielen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"kaufen",en:"to buy",b:"kaufen",a:"",d:"easy",c:"Verbs",l:2},
+{de:"finden",en:"to find",b:"finden",a:"",d:"easy",c:"Verbs",l:3},
+{de:"geben",en:"to give",b:"geben",a:"",d:"easy",c:"Verbs",l:3},
+{de:"nehmen",en:"to take",b:"nehmen",a:"",d:"easy",c:"Verbs",l:3},
+{de:"bleiben",en:"to stay",b:"bleiben",a:"",d:"easy",c:"Verbs",l:4},
+{de:"langsam",en:"slow",b:"langsam",a:"",d:"easy",c:"Adjectives",l:2},
+{de:"schnell",en:"fast",b:"schnell",a:"",d:"easy",c:"Adjectives",l:2},
+{de:"leicht",en:"easy / light",b:"leicht",a:"",d:"easy",c:"Adjectives",l:3},
+{de:"schwer",en:"heavy / difficult",b:"schwer",a:"",d:"easy",c:"Adjectives",l:3},
+{de:"richtig",en:"correct",b:"richtig",a:"",d:"easy",c:"Adjectives",l:4},
+{de:"falsch",en:"wrong",b:"falsch",a:"",d:"easy",c:"Adjectives",l:4},
+{de:"müssen",en:"must / to have to",b:"müssen",a:"",d:"medium",c:"Verbs",l:1},
+{de:"können",en:"can / to be able to",b:"können",a:"",d:"medium",c:"Verbs",l:1},
+{de:"wollen",en:"to want",b:"wollen",a:"",d:"medium",c:"Verbs",l:1},
+{de:"sollen",en:"should / supposed to",b:"sollen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"dürfen",en:"may / to be allowed",b:"dürfen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"bekommen",en:"to receive / get",b:"bekommen",a:"",d:"medium",c:"Verbs",l:2},
+{de:"erinnern",en:"to remember",b:"erinnern",a:"",d:"medium",c:"Verbs",l:3},
+{de:"vergessen",en:"to forget",b:"vergessen",a:"",d:"medium",c:"Verbs",l:3},
+{de:"beginnen",en:"to begin",b:"beginnen",a:"",d:"medium",c:"Verbs",l:4},
+{de:"beenden",en:"to finish",b:"beenden",a:"",d:"medium",c:"Verbs",l:4},
+{de:"der Termin",en:"appointment",b:"Termin",a:"der",d:"medium",c:"Time",l:1},
+{de:"die Minute",en:"minute",b:"Minute",a:"die",d:"medium",c:"Time",l:1},
+{de:"die Stunde",en:"hour",b:"Stunde",a:"die",d:"medium",c:"Time",l:1},
+{de:"der Geburtstag",en:"birthday",b:"Geburtstag",a:"der",d:"medium",c:"Time",l:2},
+{de:"der Frühling",en:"spring",b:"Frühling",a:"der",d:"medium",c:"Time",l:3},
+{de:"der Sommer",en:"summer",b:"Sommer",a:"der",d:"medium",c:"Time",l:3},
+{de:"der Herbst",en:"autumn / fall",b:"Herbst",a:"der",d:"medium",c:"Time",l:4},
+{de:"der Winter",en:"winter",b:"Winter",a:"der",d:"medium",c:"Time",l:4},
+{de:"der Drucker",en:"printer",b:"Drucker",a:"der",d:"medium",c:"Technology",l:1},
+{de:"der Bildschirm",en:"screen / monitor",b:"Bildschirm",a:"der",d:"medium",c:"Technology",l:1},
+{de:"die Tastatur",en:"keyboard",b:"Tastatur",a:"die",d:"medium",c:"Technology",l:2},
+{de:"die Maus",en:"computer mouse",b:"Maus",a:"die",d:"medium",c:"Technology",l:2},
+{de:"das Passwort",en:"password",b:"Passwort",a:"das",d:"medium",c:"Technology",l:3},
+{de:"die Datei",en:"file",b:"Datei",a:"die",d:"medium",c:"Technology",l:3},
+{de:"herunterladen",en:"to download",b:"herunterladen",a:"",d:"medium",c:"Technology",l:4},
+{de:"speichern",en:"to save",b:"speichern",a:"",d:"medium",c:"Technology",l:4},
+{de:"der Strand",en:"beach",b:"Strand",a:"der",d:"medium",c:"Travel",l:1},
+{de:"die Reise",en:"trip / journey",b:"Reise",a:"die",d:"medium",c:"Travel",l:1},
+{de:"der Koffer",en:"suitcase",b:"Koffer",a:"der",d:"medium",c:"Travel",l:2},
+{de:"der Zoll",en:"customs",b:"Zoll",a:"der",d:"medium",c:"Travel",l:3},
+{de:"die Verspätung",en:"delay",b:"Verspätung",a:"die",d:"medium",c:"Travel",l:4},
+{de:"einchecken",en:"to check in",b:"einchecken",a:"",d:"medium",c:"Travel",l:5},
+{de:"die Mannschaft",en:"team",b:"Mannschaft",a:"die",d:"medium",c:"Sports",l:1},
+{de:"das Spiel",en:"game / match",b:"Spiel",a:"das",d:"medium",c:"Sports",l:1},
+{de:"der Spieler",en:"player",b:"Spieler",a:"der",d:"medium",c:"Sports",l:2},
+{de:"der Sieg",en:"victory",b:"Sieg",a:"der",d:"medium",c:"Sports",l:3},
+{de:"die Niederlage",en:"defeat",b:"Niederlage",a:"die",d:"medium",c:"Sports",l:4},
+{de:"trainieren",en:"to train",b:"trainieren",a:"",d:"medium",c:"Sports",l:5},
+{de:"die Waschmaschine",en:"washing machine",b:"Waschmaschine",a:"die",d:"medium",c:"Appliances",l:1},
+{de:"der Wasserkocher",en:"kettle",b:"Wasserkocher",a:"der",d:"medium",c:"Appliances",l:1},
+{de:"die Mikrowelle",en:"microwave",b:"Mikrowelle",a:"die",d:"medium",c:"Appliances",l:2},
+{de:"der Toaster",en:"toaster",b:"Toaster",a:"der",d:"medium",c:"Appliances",l:2},
+{de:"die Spülmaschine",en:"dishwasher",b:"Spülmaschine",a:"die",d:"medium",c:"Appliances",l:3},
+{de:"der Mixer",en:"blender / mixer",b:"Mixer",a:"der",d:"medium",c:"Appliances",l:3},
+{de:"vorschlagen",en:"to suggest",b:"vorschlagen",a:"",d:"hard",c:"Verbs",l:1},
+{de:"ablehnen",en:"to reject",b:"ablehnen",a:"",d:"hard",c:"Verbs",l:1},
+{de:"zustimmen",en:"to agree",b:"zustimmen",a:"",d:"hard",c:"Verbs",l:2},
+{de:"beantragen",en:"to apply for",b:"beantragen",a:"",d:"hard",c:"Verbs",l:2},
+{de:"erledigen",en:"to take care of / complete",b:"erledigen",a:"",d:"hard",c:"Verbs",l:3},
+{de:"verschieben",en:"to postpone / move",b:"verschieben",a:"",d:"hard",c:"Verbs",l:3},
+{de:"die Voraussetzung",en:"requirement / prerequisite",b:"Voraussetzung",a:"die",d:"hard",c:"Nouns",l:1},
+{de:"der Antrag",en:"application / request",b:"Antrag",a:"der",d:"hard",c:"Nouns",l:2},
+{de:"die Maßnahme",en:"measure / action",b:"Maßnahme",a:"die",d:"hard",c:"Nouns",l:2},
+{de:"der Aufwand",en:"effort / expense",b:"Aufwand",a:"der",d:"hard",c:"Nouns",l:3},
+{de:"die Fähigkeit",en:"ability / skill",b:"Fähigkeit",a:"die",d:"hard",c:"Nouns",l:3},
+{de:"umfassend",en:"comprehensive",b:"umfassend",a:"",d:"hard",c:"Adjectives",l:2},
+{de:"angemessen",en:"appropriate",b:"angemessen",a:"",d:"hard",c:"Adjectives",l:2},
+{de:"vorläufig",en:"temporary / provisional",b:"vorläufig",a:"",d:"hard",c:"Adjectives",l:3},
+{de:"erforderlich",en:"necessary / required",b:"erforderlich",a:"",d:"hard",c:"Adjectives",l:4},
+{de:"nach wie vor",en:"still / as before",b:"nach wie vor",a:"",d:"hard",c:"Adverbs & Idioms",l:3},
+{de:"im Gegensatz zu",en:"in contrast to",b:"im Gegensatz zu",a:"",d:"hard",c:"Adverbs & Idioms",l:4},
+{de:"von Zeit zu Zeit",en:"from time to time",b:"von Zeit zu Zeit",a:"",d:"hard",c:"Adverbs & Idioms",l:5},
+{de:"sich bewähren",en:"to prove oneself / prove effective",b:"sich bewähren",a:"",d:"expert",c:"Verbs",l:1},
+{de:"sich abzeichnen",en:"to become apparent",b:"sich abzeichnen",a:"",d:"expert",c:"Verbs",l:1},
+{de:"veranschaulichen",en:"to illustrate",b:"veranschaulichen",a:"",d:"expert",c:"Verbs",l:2},
+{de:"beeinträchtigen",en:"to impair / affect negatively",b:"beeinträchtigen",a:"",d:"expert",c:"Verbs",l:2},
+{de:"die Gegebenheit",en:"circumstance / condition",b:"Gegebenheit",a:"die",d:"expert",c:"Nouns",l:2},
+{de:"die Herangehensweise",en:"approach",b:"Herangehensweise",a:"die",d:"expert",c:"Nouns",l:3},
+{de:"der Stellenwert",en:"importance / status",b:"Stellenwert",a:"der",d:"expert",c:"Nouns",l:3},
+{de:"unverzüglich",en:"immediately / without delay",b:"unverzüglich",a:"",d:"expert",c:"Adjectives",l:3},
+{de:"maßgeblich",en:"decisive / significant",b:"maßgeblich",a:"",d:"expert",c:"Adjectives",l:4},
+{de:"in der Regel",en:"usually / as a rule",b:"in der Regel",a:"",d:"expert",c:"Adverbs & Idioms",l:2},
+{de:"auf den ersten Blick",en:"at first glance",b:"auf den ersten Blick",a:"",d:"expert",c:"Adverbs & Idioms",l:3},
+{de:"ohne Weiteres",en:"without difficulty / readily",b:"ohne Weiteres",a:"",d:"expert",c:"Adverbs & Idioms",l:4},
+{de:"die Gratwanderung",en:"balancing act / tightrope walk",b:"Gratwanderung",a:"die",d:"legendary",c:"Nouns",l:2},
+{de:"die Zwickmühle",en:"dilemma",b:"Zwickmühle",a:"die",d:"legendary",c:"Nouns",l:2},
+{de:"die Weitsicht",en:"foresight",b:"Weitsicht",a:"die",d:"legendary",c:"Nouns",l:3},
+{de:"unverhohlen",en:"undisguised / blatant",b:"unverhohlen",a:"",d:"legendary",c:"Adjectives",l:2},
+{de:"fadenscheinig",en:"flimsy / threadbare",b:"fadenscheinig",a:"",d:"legendary",c:"Adjectives",l:3},
+{de:"etwas auf die leichte Schulter nehmen",en:"to take something lightly",b:"etwas auf die leichte Schulter nehmen",a:"",d:"legendary",c:"Adverbs & Idioms",l:2},
+{de:"zwei Fliegen mit einer Klappe schlagen",en:"to kill two birds with one stone",b:"zwei Fliegen mit einer Klappe schlagen",a:"",d:"legendary",c:"Adverbs & Idioms",l:3},
+{de:"die Unwägbarkeit",en:"imponderable / uncertainty",b:"Unwägbarkeit",a:"die",d:"mythical",c:"Nouns",l:2},
+{de:"die Unzulänglichkeit",en:"inadequacy",b:"Unzulänglichkeit",a:"die",d:"mythical",c:"Nouns",l:2},
+{de:"unmissverständlich",en:"unmistakable / clear",b:"unmissverständlich",a:"",d:"mythical",c:"Adjectives",l:2},
+{de:"unwiderruflich",en:"irrevocable",b:"unwiderruflich",a:"",d:"mythical",c:"Adjectives",l:3},
+{de:"das Pferd von hinten aufzäumen",en:"to put the cart before the horse",b:"das Pferd von hinten aufzäumen",a:"",d:"mythical",c:"Adverbs & Idioms",l:2},
+{de:"Öl ins Feuer gießen",en:"to add fuel to the fire",b:"Öl ins Feuer gießen",a:"",d:"mythical",c:"Adverbs & Idioms",l:3},
+
+// Extra v16 words to reduce repetition in category quizzes
+{de:"der Bär",en:"bear",b:"Bär",a:"der",d:"easy",c:"Animals",l:1},
+{de:"der Wolf",en:"wolf",b:"Wolf",a:"der",d:"easy",c:"Animals",l:1},
+{de:"der Fuchs",en:"fox",b:"Fuchs",a:"der",d:"easy",c:"Animals",l:1},
+{de:"das Kaninchen",en:"rabbit",b:"Kaninchen",a:"das",d:"easy",c:"Animals",l:1},
+{de:"die Ente",en:"duck",b:"Ente",a:"die",d:"easy",c:"Animals",l:1},
+{de:"die Ziege",en:"goat",b:"Ziege",a:"die",d:"easy",c:"Animals",l:1},
+{de:"das Schaf",en:"sheep",b:"Schaf",a:"das",d:"easy",c:"Animals",l:1},
+{de:"das Huhn",en:"chicken",b:"Huhn",a:"das",d:"easy",c:"Animals",l:1},
+{de:"der Hahn",en:"rooster",b:"Hahn",a:"der",d:"easy",c:"Animals",l:1},
+{de:"die Gans",en:"goose",b:"Gans",a:"die",d:"easy",c:"Animals",l:1},
+{de:"der Esel",en:"donkey",b:"Esel",a:"der",d:"easy",c:"Animals",l:2},
+{de:"das Reh",en:"deer",b:"Reh",a:"das",d:"easy",c:"Animals",l:2},
+{de:"der Hirsch",en:"stag / deer",b:"Hirsch",a:"der",d:"easy",c:"Animals",l:2},
+{de:"die Schlange",en:"snake",b:"Schlange",a:"die",d:"easy",c:"Animals",l:2},
+{de:"die Schildkröte",en:"turtle",b:"Schildkröte",a:"die",d:"easy",c:"Animals",l:2},
+{de:"der Frosch",en:"frog",b:"Frosch",a:"der",d:"easy",c:"Animals",l:2},
+{de:"die Eule",en:"owl",b:"Eule",a:"die",d:"easy",c:"Animals",l:2},
+{de:"der Adler",en:"eagle",b:"Adler",a:"der",d:"easy",c:"Animals",l:2},
+{de:"die Biene",en:"bee",b:"Biene",a:"die",d:"easy",c:"Animals",l:2},
+{de:"der Schmetterling",en:"butterfly",b:"Schmetterling",a:"der",d:"easy",c:"Animals",l:2},
+{de:"die Ameise",en:"ant",b:"Ameise",a:"die",d:"easy",c:"Animals",l:3},
+{de:"die Spinne",en:"spider",b:"Spinne",a:"die",d:"easy",c:"Animals",l:3},
+{de:"der Delfin",en:"dolphin",b:"Delfin",a:"der",d:"easy",c:"Animals",l:3},
+{de:"der Wal",en:"whale",b:"Wal",a:"der",d:"easy",c:"Animals",l:3},
+{de:"der Hai",en:"shark",b:"Hai",a:"der",d:"easy",c:"Animals",l:3},
+{de:"die Krabbe",en:"crab",b:"Krabbe",a:"die",d:"easy",c:"Animals",l:3},
+{de:"die Schnecke",en:"snail",b:"Schnecke",a:"die",d:"easy",c:"Animals",l:3},
+{de:"der Pinguin",en:"penguin",b:"Pinguin",a:"der",d:"easy",c:"Animals",l:3},
+{de:"das Krokodil",en:"crocodile",b:"Krokodil",a:"das",d:"easy",c:"Animals",l:3},
+{de:"die Giraffe",en:"giraffe",b:"Giraffe",a:"die",d:"easy",c:"Animals",l:3},
+{de:"das Zebra",en:"zebra",b:"Zebra",a:"das",d:"easy",c:"Animals",l:4},
+{de:"das Känguru",en:"kangaroo",b:"Känguru",a:"das",d:"easy",c:"Animals",l:4},
+{de:"der Panda",en:"panda",b:"Panda",a:"der",d:"easy",c:"Animals",l:4},
+{de:"der Luchs",en:"lynx",b:"Luchs",a:"der",d:"easy",c:"Animals",l:4},
+{de:"der Papagei",en:"parrot",b:"Papagei",a:"der",d:"easy",c:"Animals",l:4},
+{de:"die Taube",en:"pigeon / dove",b:"Taube",a:"die",d:"easy",c:"Animals",l:4},
+{de:"die Fledermaus",en:"bat",b:"Fledermaus",a:"die",d:"easy",c:"Animals",l:4},
+{de:"der Igel",en:"hedgehog",b:"Igel",a:"der",d:"easy",c:"Animals",l:4},
+{de:"das Eichhörnchen",en:"squirrel",b:"Eichhörnchen",a:"das",d:"easy",c:"Animals",l:4},
+{de:"der Waschbär",en:"raccoon",b:"Waschbär",a:"der",d:"easy",c:"Animals",l:4},
+{de:"der Hamster",en:"hamster",b:"Hamster",a:"der",d:"easy",c:"Animals",l:5},
+{de:"das Meerschweinchen",en:"guinea pig",b:"Meerschweinchen",a:"das",d:"easy",c:"Animals",l:5},
+{de:"der Hase",en:"hare",b:"Hase",a:"der",d:"easy",c:"Animals",l:5},
+{de:"die Robbe",en:"seal",b:"Robbe",a:"die",d:"easy",c:"Animals",l:5},
+{de:"der Dachs",en:"badger",b:"Dachs",a:"der",d:"easy",c:"Animals",l:5},
+{de:"der Salamander",en:"salamander",b:"Salamander",a:"der",d:"easy",c:"Animals",l:5},
+{de:"der Käfer",en:"beetle",b:"Käfer",a:"der",d:"easy",c:"Animals",l:5},
+{de:"die Mücke",en:"mosquito",b:"Mücke",a:"die",d:"easy",c:"Animals",l:5},
+{de:"die Fliege",en:"fly",b:"Fliege",a:"die",d:"easy",c:"Animals",l:5},
+{de:"der Wurm",en:"worm",b:"Wurm",a:"der",d:"easy",c:"Animals",l:5},
+{de:"der Kühlschrank",en:"refrigerator",b:"Kühlschrank",a:"der",d:"easy",c:"Appliances",l:1},
+{de:"der Herd",en:"stove",b:"Herd",a:"der",d:"easy",c:"Appliances",l:1},
+{de:"die Waschmaschine",en:"washing machine",b:"Waschmaschine",a:"die",d:"easy",c:"Appliances",l:2},
+{de:"der Staubsauger",en:"vacuum cleaner",b:"Staubsauger",a:"der",d:"easy",c:"Appliances",l:2},
+{de:"die Mikrowelle",en:"microwave",b:"Mikrowelle",a:"die",d:"easy",c:"Appliances",l:3},
+{de:"der Toaster",en:"toaster",b:"Toaster",a:"der",d:"easy",c:"Appliances",l:3},
+{de:"der Wasserkocher",en:"kettle",b:"Wasserkocher",a:"der",d:"easy",c:"Appliances",l:4},
+{de:"die Spülmaschine",en:"dishwasher",b:"Spülmaschine",a:"die",d:"easy",c:"Appliances",l:4},
+{de:"der Fernseher",en:"television",b:"Fernseher",a:"der",d:"easy",c:"Appliances",l:5},
+{de:"die Lampe",en:"lamp",b:"Lampe",a:"die",d:"easy",c:"Appliances",l:5},
+
+// v23 expanded high-frequency themed vocabulary
+{de:"der Laptop",en:"laptop",b:"Laptop",a:"der",d:"easy",c:"Technology",l:1},{de:"der Computer",en:"computer",b:"Computer",a:"der",d:"easy",c:"Technology",l:1},{de:"das Internet",en:"internet",b:"Internet",a:"das",d:"easy",c:"Technology",l:1},{de:"die E-Mail",en:"email",b:"E-Mail",a:"die",d:"easy",c:"Technology",l:2},{de:"das Passwort",en:"password",b:"Passwort",a:"das",d:"easy",c:"Technology",l:2},{de:"der Bildschirm",en:"screen",b:"Bildschirm",a:"der",d:"easy",c:"Technology",l:3},{de:"die Tastatur",en:"keyboard",b:"Tastatur",a:"die",d:"medium",c:"Technology",l:1},{de:"die Datei",en:"file",b:"Datei",a:"die",d:"medium",c:"Technology",l:2},{de:"herunterladen",en:"to download",b:"herunterladen",a:"",d:"medium",c:"Technology",l:3},{de:"speichern",en:"to save",b:"speichern",a:"",d:"medium",c:"Technology",l:4},{de:"das Ladegerät",en:"charger",b:"Ladegerät",a:"das",d:"easy",c:"Technology",l:4},{de:"der Kopfhörer",en:"headphones",b:"Kopfhörer",a:"der",d:"medium",c:"Technology",l:5},
+{de:"der Urlaub",en:"vacation",b:"Urlaub",a:"der",d:"easy",c:"Travel",l:1},{de:"die Reise",en:"trip / journey",b:"Reise",a:"die",d:"easy",c:"Travel",l:1},{de:"der Koffer",en:"suitcase",b:"Koffer",a:"der",d:"easy",c:"Travel",l:2},{de:"die Fahrkarte",en:"ticket",b:"Fahrkarte",a:"die",d:"easy",c:"Travel",l:2},{de:"der Zug",en:"train",b:"Zug",a:"der",d:"easy",c:"Travel",l:3},{de:"die Haltestelle",en:"stop / station",b:"Haltestelle",a:"die",d:"medium",c:"Travel",l:3},{de:"ankommen",en:"to arrive",b:"ankommen",a:"",d:"medium",c:"Travel",l:4},{de:"abfahren",en:"to depart",b:"abfahren",a:"",d:"medium",c:"Travel",l:4},{de:"buchen",en:"to book",b:"buchen",a:"",d:"medium",c:"Travel",l:5},{de:"die Unterkunft",en:"accommodation",b:"Unterkunft",a:"die",d:"hard",c:"Travel",l:1},
+{de:"die Gabel",en:"fork",b:"Gabel",a:"die",d:"easy",c:"Food & Drink",l:1},{de:"das Messer",en:"knife",b:"Messer",a:"das",d:"easy",c:"Food & Drink",l:1},{de:"der Löffel",en:"spoon",b:"Löffel",a:"der",d:"easy",c:"Food & Drink",l:2},{de:"der Teller",en:"plate",b:"Teller",a:"der",d:"easy",c:"Food & Drink",l:2},{de:"die Suppe",en:"soup",b:"Suppe",a:"die",d:"easy",c:"Food & Drink",l:3},{de:"der Reis",en:"rice",b:"Reis",a:"der",d:"easy",c:"Food & Drink",l:3},{de:"die Kartoffel",en:"potato",b:"Kartoffel",a:"die",d:"easy",c:"Food & Drink",l:4},{de:"der Salat",en:"salad",b:"Salat",a:"der",d:"easy",c:"Food & Drink",l:4},{de:"hungrig",en:"hungry",b:"hungrig",a:"",d:"medium",c:"Food & Drink",l:5},{de:"durstig",en:"thirsty",b:"durstig",a:"",d:"medium",c:"Food & Drink",l:5},
+{de:"spielen",en:"to play",b:"spielen",a:"",d:"easy",c:"Verbs",l:1},{de:"machen",en:"to do / make",b:"machen",a:"",d:"easy",c:"Verbs",l:1},{de:"sagen",en:"to say",b:"sagen",a:"",d:"easy",c:"Verbs",l:2},{de:"fragen",en:"to ask",b:"fragen",a:"",d:"easy",c:"Verbs",l:2},{de:"finden",en:"to find",b:"finden",a:"",d:"easy",c:"Verbs",l:3},{de:"geben",en:"to give",b:"geben",a:"",d:"easy",c:"Verbs",l:3},{de:"nehmen",en:"to take",b:"nehmen",a:"",d:"medium",c:"Verbs",l:4},{de:"bleiben",en:"to stay",b:"bleiben",a:"",d:"medium",c:"Verbs",l:4},{de:"bekommen",en:"to get / receive",b:"bekommen",a:"",d:"medium",c:"Verbs",l:5},{de:"vergessen",en:"to forget",b:"vergessen",a:"",d:"medium",c:"Verbs",l:5},
+{de:"schnell",en:"fast",b:"schnell",a:"",d:"easy",c:"Adjectives",l:1},{de:"langsam",en:"slow",b:"langsam",a:"",d:"easy",c:"Adjectives",l:1},{de:"leicht",en:"easy / light",b:"leicht",a:"",d:"easy",c:"Adjectives",l:2},{de:"schwer",en:"difficult / heavy",b:"schwer",a:"",d:"easy",c:"Adjectives",l:2},{de:"wichtig",en:"important",b:"wichtig",a:"",d:"medium",c:"Adjectives",l:3},{de:"richtig",en:"right / correct",b:"richtig",a:"",d:"medium",c:"Adjectives",l:3},{de:"falsch",en:"wrong",b:"falsch",a:"",d:"medium",c:"Adjectives",l:4},{de:"möglich",en:"possible",b:"möglich",a:"",d:"hard",c:"Adjectives",l:4},{de:"nützlich",en:"useful",b:"nützlich",a:"",d:"hard",c:"Adjectives",l:5},{de:"gefährlich",en:"dangerous",b:"gefährlich",a:"",d:"hard",c:"Adjectives",l:5},
+{de:"der Mixer",en:"blender",b:"Mixer",a:"der",d:"medium",c:"Appliances",l:1},{de:"die Kaffeemaschine",en:"coffee machine",b:"Kaffeemaschine",a:"die",d:"medium",c:"Appliances",l:1},{de:"der Backofen",en:"oven",b:"Backofen",a:"der",d:"medium",c:"Appliances",l:2},{de:"der Föhn",en:"hair dryer",b:"Föhn",a:"der",d:"medium",c:"Appliances",l:2},{de:"das Bügeleisen",en:"iron",b:"Bügeleisen",a:"das",d:"medium",c:"Appliances",l:3},{de:"die Fernbedienung",en:"remote control",b:"Fernbedienung",a:"die",d:"medium",c:"Appliances",l:3},{de:"die Heizung",en:"heating",b:"Heizung",a:"die",d:"easy",c:"Appliances",l:4},{de:"die Klimaanlage",en:"air conditioner",b:"Klimaanlage",a:"die",d:"hard",c:"Appliances",l:4},{de:"der Drucker",en:"printer",b:"Drucker",a:"der",d:"medium",c:"Appliances",l:5},{de:"der Lautsprecher",en:"speaker",b:"Lautsprecher",a:"der",d:"medium",c:"Appliances",l:5},
+{de:"der See",en:"lake",b:"See",a:"der",d:"easy",c:"Nature",l:1},{de:"die Wiese",en:"meadow",b:"Wiese",a:"die",d:"easy",c:"Nature",l:2},{de:"der Himmel",en:"sky",b:"Himmel",a:"der",d:"easy",c:"Nature",l:3},{de:"die Erde",en:"earth / soil",b:"Erde",a:"die",d:"easy",c:"Nature",l:4},{de:"der Stein",en:"stone",b:"Stein",a:"der",d:"easy",c:"Nature",l:5},{de:"der Blitz",en:"lightning",b:"Blitz",a:"der",d:"medium",c:"Weather",l:1},{de:"der Donner",en:"thunder",b:"Donner",a:"der",d:"medium",c:"Weather",l:2},{de:"der Nebel",en:"fog",b:"Nebel",a:"der",d:"medium",c:"Weather",l:3},{de:"stürmisch",en:"stormy",b:"stürmisch",a:"",d:"medium",c:"Weather",l:4},{de:"trocken",en:"dry",b:"trocken",a:"",d:"medium",c:"Weather",l:5},
+{de:"der Spieler",en:"player",b:"Spieler",a:"der",d:"medium",c:"Sports",l:1},{de:"die Mannschaft",en:"team",b:"Mannschaft",a:"die",d:"medium",c:"Sports",l:1},{de:"das Tor",en:"goal",b:"Tor",a:"das",d:"easy",c:"Sports",l:2},{de:"gewinnen",en:"to win",b:"gewinnen",a:"",d:"medium",c:"Sports",l:2},{de:"verlieren",en:"to lose",b:"verlieren",a:"",d:"medium",c:"Sports",l:3},{de:"trainieren",en:"to train",b:"trainieren",a:"",d:"medium",c:"Sports",l:3},{de:"der Schiedsrichter",en:"referee",b:"Schiedsrichter",a:"der",d:"hard",c:"Sports",l:4},{de:"der Wettkampf",en:"competition",b:"Wettkampf",a:"der",d:"hard",c:"Sports",l:4},{de:"die Niederlage",en:"defeat",b:"Niederlage",a:"die",d:"hard",c:"Sports",l:5},{de:"der Sieg",en:"victory",b:"Sieg",a:"der",d:"medium",c:"Sports",l:5},
+
+];
+
+function allWords(){return [...VOCAB,...customWords];}
+
+// ── NO-REPEAT queue ──
+let asked={};
+function markAsked(key){asked[key]=true;}
+function resetAsked(){asked={};}
+function eligibleQuizWords(d,c,l){
+  // No recycling between levels: for leveled difficulties, each level uses ONLY its own level words.
+  // If a category is selected, the category stays selected, but the word pool changes per level.
+  return allWords().filter(w=>w.d===d&&(c==='All'||w.c===c)&&(!hasLvl(d)||w.l===l));
+}
+function levelTarget(){return Math.min(QPL, eligibleQuizWords(diff,cat,level).length);}
+function freshPool(d,c,l){
+  return eligibleQuizWords(d,c,l).filter(w=>!asked[w.de]);
+}
+function pickNoRepeat(d,c,l){
+  const p=freshPool(d,c,l);
+  if(!p.length)return null; // never reset and repeat inside the same test/level
+  const w=p[Math.floor(Math.random()*p.length)];
+  markAsked(w.de);
+  return w;
+}
+
+// state
+let tab='multiple-choice',quizDir='de-to-en',typeDir='en-to-de',diff='easy',cat='All',level=1;
+let word=null,answered=false,score=0,total=0,streak=0;
+let lvlQ=0,lvlOk=0,courseMisses=0,courseFailed=false;
+let mistakes={},retakeMode=false,retakeQ=[],retakeIdx=0;
+// type-it state
+let tType='Nouns',tCat='All',tWord=null,tAnswered=false,tScore=0,tTotal=0,tStreak=0;
+let tAsked={},selGnd='';
+
+function hasLvl(d){return DLVL.includes(d);}
+function resetCourseProgress(){courseMisses=0;courseFailed=false;}
+function cats(d,l){
+  // Show categories for the whole difficulty, not only the current level.
+  // This keeps the selected category stable when moving level-to-level.
+  const items=allWords().filter(w=>w.d===d);
+  const s=[...new Set(items.map(w=>w.c))].sort();return['All',...s];
+}
+function fillCats(){
+  const sel=document.getElementById('cat-sel');
+  const cs=cats(diff,level);
+  sel.innerHTML=cs.map(c=>`<option value="${c}">${c}</option>`).join('');
+  if(!cs.includes(cat))cat='All';sel.value=cat;
+}
+function renderBar(){
+  const sec=document.getElementById('lvlbar');
+  if(!hasLvl(diff)){sec.style.display='none';return;}
+  sec.style.display='';
+  const row=document.getElementById('lvlrow');row.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const st=prog[diff][i];
+    const p=document.createElement('div');
+    p.className='pip '+(st==='done'?'done':st==='active'?'active':'locked');
+    p.title='Level '+i;
+    if(st!=='locked')p.onclick=(lv=>()=>selLvl(lv))(i);
+    row.appendChild(p);
+  }
+  document.getElementById('lvllabel').textContent=`Level ${level} of 5`;
+  document.getElementById('lvlreq').textContent=`Fail limit: ${allowedMistakes(diff)} mistake${allowedMistakes(diff)===1?'':'s'} across all 5 levels`;
+}
+function selLvl(lv){
+  if(hasLvl(diff)&&prog[diff][lv]==='locked')return;
+  level=lv;resetAsked();resetCourseProgress();fillCats();renderBar();resetSess();loadQ();
+}
+function onQuizDirChange(){quizDir=document.getElementById('quiz-dir').value;resetAsked();resetCourseProgress();resetSess();loadQ();}
+function onDiffChange(){diff=document.getElementById('diff-sel').value;level=1;resetAsked();resetCourseProgress();fillCats();renderBar();resetSess();loadQ();}
+function onCatChange(){cat=document.getElementById('cat-sel').value;level=1;resetAsked();resetCourseProgress();resetSess();loadQ();}
+function resetSess(){
+  lvlQ=0;lvlOk=0;answered=false;
+  document.getElementById('fb').className='fb hidden';
+  document.getElementById('nxtbtn').style.display='none';
+  document.getElementById('lc-screen').style.display='none';
+  document.getElementById('locked-screen').style.display='none';
+  document.getElementById('qcontent').style.display='';
+  document.getElementById('nowords').style.display='none';
+  document.getElementById('pgsec').style.display='none';
+  updPg();
+}
+function updPg(){
+  if(hasLvl(diff)&&!retakeMode){
+    document.getElementById('pgsec').style.display='';
+    const tgt=Math.max(1,levelTarget());
+    document.getElementById('pglbl').textContent=`Q ${Math.min(lvlQ+1,tgt)} of ${tgt}`;
+    document.getElementById('pgsc').textContent=`${lvlOk} correct - ${courseMisses}/${allowedMistakes(diff)} mistakes`;
+    document.getElementById('pgfill').style.width=(lvlQ/tgt*100)+'%';
+  }else document.getElementById('pgsec').style.display='none';
+}
+function currentRetakeItem(){return retakeMode?retakeQ[retakeIdx]:null;}
+function routeRetakeCurrent(){
+  if(!retakeMode||retakeIdx>=retakeQ.length){exitRetake();return;}
+  const item=currentRetakeItem();
+  if(item.mode==='type'){switchTab('type-it',true);loadTypeit();}
+  else{switchTab('multiple-choice',true);loadQ();}
+}
+function loadQ(){
+  if(retakeMode&&currentRetakeItem()&&currentRetakeItem().mode==='type'){routeRetakeCurrent();return;}
+  if(hasLvl(diff)&&!retakeMode&&prog[diff][level]==='locked'){
+    document.getElementById('qcontent').style.display='none';
+    document.getElementById('locked-screen').style.display='';
+    document.getElementById('nowords').style.display='none';
+    document.getElementById('pgsec').style.display='none';
+    document.getElementById('poolc').textContent='-';return;
+  }
+  let w,dir=quizDir;
+  if(retakeMode){const item=currentRetakeItem(); if(!item){exitRetake();return;} w=item.word; dir=item.dir||'de-to-en';}
+  else{w=pickNoRepeat(diff,cat,level);}
+  const sz=eligibleQuizWords(diff,cat,level).length;
+  document.getElementById('poolc').textContent=retakeMode?retakeQ.length:sz;
+  if(!w){
+    if(!retakeMode && lvlQ>0){showLC();return;}
+    document.getElementById('qcontent').style.display='none';
+    document.getElementById('nowords').style.display='';
+    document.getElementById('nowords').textContent=sz?'No new questions left for this level. Choose another category or level.':'No words for this selection yet.';
+    return;
+  }
+  document.getElementById('qcontent').style.display='';
+  document.getElementById('nowords').style.display='none';
+  document.getElementById('locked-screen').style.display='none';
+  answered=false;word=w;
+  document.getElementById('fb').className='fb hidden';
+  document.getElementById('nxtbtn').style.display='none';
+  document.getElementById('mode-de').style.display='';
+  document.getElementById('mode-en').style.display='none';
+  updPg();
+  if(dir==='de-to-en'){
+    document.getElementById('wlbl').textContent='What does this German word mean?';
+    document.getElementById('wdisp').textContent=w.de;
+    document.getElementById('wsub').textContent=(retakeMode?'Mistake retake - ':'')+w.c+(w.l?' - Level '+w.l:'');
+    document.getElementById('mc-hint').textContent='Choose the correct English translation';
+    const dist=distract(w,'en');
+    const opts=[w.en,...dist].sort(()=>Math.random()-.5);
+    const con=document.getElementById('opts');con.innerHTML='';
+    opts.forEach(o=>{const b=document.createElement('button');b.className='ob';b.textContent=o;b.onclick=()=>chkOpt(b,o,w.en);con.appendChild(b);});
+  } else {
+    document.getElementById('wlbl').textContent='How do you say this in German?';
+    document.getElementById('wdisp').textContent=w.en;
+    document.getElementById('wsub').textContent=(retakeMode?'Mistake retake - ':'')+w.c+(w.l?' - Level '+w.l:'');
+    document.getElementById('mc-hint').textContent='Choose the correct German word';
+    const dist=distract(w,'de');
+    const opts=[w.de,...dist].sort(()=>Math.random()-.5);
+    const con=document.getElementById('opts');con.innerHTML='';
+    opts.forEach(o=>{const b=document.createElement('button');b.className='ob';b.textContent=o;b.onclick=()=>chkOpt(b,o,w.de);con.appendChild(b);});
+  }
+  if(retakeMode)updRtBanner();
+}
+function distract(w,field='en'){
+  // Harder multiple choice: first use wrong answers from the SAME category.
+  // If there are not enough, fall back gradually so the quiz never breaks.
+  const sameCatSameDiff=allWords().filter(x=>x[field]!==w[field]&&x.c===w.c&&x.d===w.d);
+  const sameCat=allWords().filter(x=>x[field]!==w[field]&&x.c===w.c);
+  const sameDiff=allWords().filter(x=>x[field]!==w[field]&&x.d===w.d);
+  const any=allWords().filter(x=>x[field]!==w[field]);
+  const chosen=(sameCatSameDiff.length>=3?sameCatSameDiff:sameCat.length>=3?sameCat:sameDiff.length>=3?sameDiff:any);
+  return chosen.sort(()=>Math.random()-.5).slice(0,3).map(x=>x[field]);
+}
+function onResult(ok){
+  total++;
+  if(ok){score++;streak++;lvlOk++;if(retakeMode&&currentRetakeItem())removeMistake(currentRetakeItem().key);}
+  else{
+    streak=0;
+    addMistake(word,'mc',retakeMode&&currentRetakeItem()?currentRetakeItem().dir:quizDir);
+    if(!retakeMode&&hasLvl(diff))courseMisses++;
+  }
+  lvlQ++;updStats();updPg();
+  document.getElementById('nxtbtn').style.display='block';
+  if(retakeMode){retakeIdx++;return;}
+  if(hasLvl(diff)&&courseMisses>=allowedMistakes(diff)){showCourseFail();return;}
+  if(hasLvl(diff)&&lvlQ>=Math.max(1,levelTarget()))showLC();
+}
+function showLC(){
+  const tgt=Math.max(1,Math.min(QPL,lvlQ||levelTarget()));
+  const pct=lvlOk/tgt;
+  const passed=!courseFailed && courseMisses<allowedMistakes(diff);
+  document.getElementById('qcontent').style.display='none';
+  document.getElementById('lc-screen').style.display='';
+  document.getElementById('pgsec').style.display='none';
+  document.getElementById('nxtbtn').style.display='none';
+  document.getElementById('lcicon').textContent=passed?(level===5?'':''):'';
+  document.getElementById('lctitle').textContent=passed?(level===5?'Difficulty complete!':'Level '+level+' passed!'):'Test failed';
+  document.getElementById('lcsub').textContent=passed?(level<5?`Move on to Level ${level+1}. Course mistakes: ${courseMisses}/${allowedMistakes(diff)}.`:`All ${DL[diff]} levels done! Course mistakes: ${courseMisses}/${allowedMistakes(diff)}.`):`You reached ${courseMisses}/${allowedMistakes(diff)} mistakes for this difficulty/category. Retry, or choose another category/difficulty.`;
+  document.getElementById('lcok').textContent=lvlOk;
+  document.getElementById('lctot').textContent=tgt;
+  document.getElementById('lcpct').textContent=Math.round(pct*100)+'%';
+  const nb=document.getElementById('lcnxt');
+  if(passed){
+    if(level<5){prog[diff][level]='done';prog[diff][level+1]='active';nb.textContent='Next level';nb.style.display='';}
+    else{
+      prog[diff][level]='done';
+      const di=DLVL.indexOf(diff);
+      if(di<DLVL.length-1){nb.textContent='Try '+DL[DLVL[di+1]]+'';nb.style.display='';}
+      else nb.style.display='none';
+    }
+  } else nb.style.display='none';
+  renderBar();
+}
+function showCourseFail(){
+  courseFailed=true;
+  answered=true;
+  document.getElementById('nxtbtn').style.display='none';
+  showLC();
+}
+function retryLvl(){document.getElementById('lc-screen').style.display='none';level=1;resetAsked();resetCourseProgress();resetSess();renderBar();loadQ();}
+function goNextLvl(){
+  document.getElementById('lc-screen').style.display='none';
+  if(level<5){level++;}
+  else{
+    const di=DLVL.indexOf(diff);
+    if(di<DLVL.length-1){diff=DLVL[di+1];document.getElementById('diff-sel').value=diff;level=1;resetCourseProgress();}
+  }
+  fillCats();renderBar();resetSess();loadQ();
+}
+function chkOpt(btn,chosen,correct){
+  if(answered)return;answered=true;
+  document.querySelectorAll('.ob').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct');});
+  const ok=chosen===correct;if(!ok)btn.classList.add('wrong');
+  const fb=document.getElementById('fb');
+  fb.textContent=ok?'OK Correct!':'Wrong Wrong - the answer is: '+correct;
+  fb.className='fb '+(ok?'correct':'wrong');
+  onResult(ok);
+}
+function chkTyped(){
+  if(answered)return;
+  const inp=document.getElementById('gin');
+  const typed=inp.value.trim().toLowerCase();
+  if(!typed)return;answered=true;
+  const ok=typed===word.de.toLowerCase()||typed===word.b.toLowerCase();
+  inp.className=ok?'correct':'wrong';
+  const fb=document.getElementById('fb');
+  fb.textContent=ok?'OK Correct!':'Wrong Wrong - correct: '+word.de;
+  fb.className='fb '+(ok?'correct':'wrong');
+  onResult(ok);
+}
+function nextWord(){
+  if(retakeMode){routeRetakeCurrent();return;}
+  loadQ();
+}
+function updStats(){
+  document.getElementById('sc').textContent=score;
+  document.getElementById('tot').textContent=total;
+  document.getElementById('strk').textContent=streak;
+  document.getElementById('pct').textContent=total===0?'-':Math.round(score/total*100)+'%';
+}
+function mistakeKey(w,mode,dir){return `${mode||'mc'}|${dir||'de-to-en'}|${w.de}`;}
+function addMistake(w,mode,dir){
+  const k=mistakeKey(w,mode,dir);
+  if(mistakes[k])mistakes[k].count++;
+  else mistakes[k]={word:w,count:1,mode:mode||'mc',dir:dir||'de-to-en',key:k};
+  updBadge();
+}
+function removeMistake(k){delete mistakes[k];updBadge();renderMistakes();}
+function updBadge(){
+  const n=Object.keys(mistakes).length;
+  const b=document.getElementById('mbadge');b.textContent=n;b.style.display=n?'inline-block':'none';
+  document.getElementById('rtall').disabled=!n;
+  document.getElementById('mtitle').textContent=n?`Your mistakes (${n} word${n===1?'':'s'})`:'Your mistakes';
+}
+function renderMistakes(){
+  const list=document.getElementById('mlist');
+  const keys=Object.keys(mistakes);
+  if(!keys.length){list.innerHTML='<div class="empty" style="text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:12px"><div style="font-size:26px;margin-bottom:6px"></div>No mistakes yet!</div>';return;}
+  list.innerHTML=keys.map(k=>{const m=mistakes[k];const kind=m.mode==='type'?'Type-it':'Multiple choice';const dir=m.dir==='en-to-de'?'EN to DE':'DE to EN';return`<div class="mi"><div class="mw"><div class="mde">${m.word.de}</div><div class="men">${m.word.en} - ${kind} - ${dir}</div></div><span class="mmc">Wrong ${m.count}x</span><button class="rmb" onclick="removeMistake(${JSON.stringify(k)})">x</button></div>`;}).join('');
+}
+function startRetake(){
+  const keys=Object.keys(mistakes);if(!keys.length)return;
+  retakeQ=keys.map(k=>Object.assign({key:k},mistakes[k])).sort(()=>Math.random()-.5);
+  retakeIdx=0;retakeMode=true;
+  document.getElementById('rtban').style.display='flex';
+  document.getElementById('lc-screen').style.display='none';
+  document.getElementById('qcontent').style.display='';
+  document.getElementById('nowords').style.display='none';
+  updRtBanner();routeRetakeCurrent();
+}
+function updRtBanner(){document.getElementById('rtinfo').textContent=`Retaking: ${Math.min(retakeIdx+1,retakeQ.length)} / ${retakeQ.length}`;}
+function exitRetake(){retakeMode=false;retakeQ=[];retakeIdx=0;document.getElementById('rtban').style.display='none';if(tab==='type-it')loadTypeit();else{resetSess();loadQ();}}
+
+// ── TYPE-IT MODE ──
+function typeWordPool(){
+  const all=allWords().filter(w=>w.c===tType||(tType==='Nouns'&&w.a&&['der','die','das'].includes(w.a)&&w.c!=='Colors'&&w.c!=='Numbers'&&w.c!=='Verbs'&&w.c!=='Adjectives'&&w.c!=='Phrases'&&w.c!=='Prepositions'&&w.c!=='Time'&&w.c!=='Greetings'));
+  if(tType==='Nouns') return allWords().filter(w=>w.a&&w.a!==''&&(tCat==='All'||w.c===tCat));
+  return allWords().filter(w=>w.c===tType&&(tCat==='All'||w.c===tCat));
+}
+function getTypeCats(){
+  let pool;
+  if(tType==='Nouns') pool=allWords().filter(w=>w.a&&w.a!=='');
+  else pool=allWords().filter(w=>w.c===tType);
+  const cs=[...new Set(pool.map(w=>w.c))].sort();
+  return['All',...cs];
+}
+function fillTypeCats(){
+  const sel=document.getElementById('type-cat');
+  const cs=getTypeCats();
+  sel.innerHTML=cs.map(c=>`<option value="${c}">${c}</option>`).join('');
+  if(!cs.includes(tCat))tCat='All';sel.value=tCat;
+}
+function onTypeDirChange(){typeDir=document.getElementById('type-dir').value;tAsked={};loadTypeit();}
+function onTypeTypeChange(){
+  tType=document.getElementById('type-type').value;
+  tCat='All';tAsked={};fillTypeCats();loadTypeit();
+}
+function onTypeCatChange(){tCat=document.getElementById('type-cat').value;tAsked={};loadTypeit();}
+
+function pickTypeit(){
+  let pool;
+  if(tType==='Nouns') pool=allWords().filter(w=>w.a&&w.a!==''&&(tCat==='All'||w.c===tCat));
+  else pool=allWords().filter(w=>w.c===tType&&(tCat==='All'||w.c===tCat));
+  const fresh=pool.filter(w=>!tAsked[w.de]);
+  if(!fresh.length)return null; // v23: do not recycle words in Type-it sessions
+  const w=fresh[Math.floor(Math.random()*fresh.length)];
+  tAsked[w.de]=true;return w;
+}
+
+function loadTypeit(){
+  if(retakeMode&&currentRetakeItem()&&currentRetakeItem().mode==='mc'){routeRetakeCurrent();return;}
+  let dir=typeDir;
+  if(retakeMode){const item=currentRetakeItem(); if(!item){exitRetake();return;} tWord=item.word; dir=item.dir||'en-to-de';}
+  else{
+    const pool=(tType==='Nouns')?allWords().filter(w=>w.a&&w.a!==''&&(tCat==='All'||w.c===tCat)):allWords().filter(w=>w.c===tType&&(tCat==='All'||w.c===tCat));
+    if(!pool.length){document.getElementById('type-game').style.display='none';document.getElementById('type-empty').style.display='';return;}
+    tWord=pickTypeit();
+  }
+  document.getElementById('type-game').style.display='';
+  document.getElementById('type-empty').style.display='none';
+  tAnswered=false;selGnd='';
+  if(!tWord){document.getElementById('type-game').style.display='none';document.getElementById('type-empty').style.display='';return;}
+  const isNoun=!!(tWord.a&&['der','die','das'].includes(tWord.a));
+  if(dir==='en-to-de'){
+    document.getElementById('tword').textContent=tWord.en;
+    document.getElementById('thint').textContent=isNoun?'Type the German noun WITH article (der/die/das)':'Type the German word only - no article needed';
+    document.getElementById('tlbl').textContent='Translate to German';
+    document.getElementById('type-input-hint').textContent=isNoun?'Type article + noun, e.g. der Hund':'Type the German word';
+  }else{
+    document.getElementById('tword').textContent=tWord.de;
+    document.getElementById('thint').textContent='Type the English meaning';
+    document.getElementById('tlbl').textContent='Translate to English';
+    document.getElementById('type-input-hint').textContent='Type the English translation';
+  }
+  document.getElementById('gender-section').style.display='none';
+  document.getElementById('tfb').className='fb hidden';
+  document.getElementById('tnxt').style.display='none';
+  const inp=document.getElementById('type-gin');
+  inp.value='';inp.className='';
+  inp.placeholder=dir==='en-to-de'?(isNoun?'e.g. der Hund':'German word...'):'English meaning...';
+  inp.focus();
+  if(retakeMode)updRtBanner();
+}
+
+function selGender(g){return;}
+
+function normalizeGermanAnswer(x){
+  return x.trim().toLowerCase().replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ');
+}
+function normalizeEnglishAnswer(x){return x.trim().toLowerCase().replace(/[.,!?;:]+$/,'').replace(/to /,'').replace(/the /,'').replace(/(a|an) /,'').replace(/\/\b/g,' ').replace(/or\b/g,' ').replace(/\s+/g,' ');}
+function chkTypeit(){
+  if(tAnswered)return;
+  const inp=document.getElementById('type-gin');
+  const dir=retakeMode&&currentRetakeItem()?currentRetakeItem().dir:typeDir;
+  const raw=inp.value.trim();
+  if(!raw)return;
+  tAnswered=true;
+  const isNoun=!!(tWord.a&&['der','die','das'].includes(tWord.a));
+  let ok=false;
+  if(dir==='en-to-de'){
+    const typed=normalizeGermanAnswer(raw);
+    const correctFull=normalizeGermanAnswer(tWord.de);
+    const correctBase=normalizeGermanAnswer(tWord.b);
+    ok=isNoun ? typed===correctFull : (typed===correctBase || typed===correctFull);
+  }else{
+    const typed=normalizeEnglishAnswer(raw);
+    const correct=normalizeEnglishAnswer(tWord.en);
+    ok=typed===correct || correct.split(' ').includes(typed) || typed.includes(correct);
+  }
+  inp.className=ok?'correct':'wrong';
+  tTotal++;
+  if(ok){tScore++;tStreak++;if(retakeMode&&currentRetakeItem())removeMistake(currentRetakeItem().key);}else{tStreak=0;addMistake(tWord,'type',dir);}
+  document.getElementById('tsc').textContent=tScore;
+  document.getElementById('ttot').textContent=tTotal;
+  document.getElementById('tstrk').textContent=tStreak;
+  document.getElementById('tpct').textContent=tTotal===0?'-':Math.round(tScore/tTotal*100)+'%';
+  const fb=document.getElementById('tfb');
+  const correctText=dir==='en-to-de'?tWord.de:tWord.en;
+  if(ok){fb.textContent='OK Correct! '+correctText;fb.className='fb correct';}
+  else{fb.textContent='Wrong Wrong - correct: '+correctText;fb.className='fb wrong';}
+  document.getElementById('tnxt').style.display='block';
+  if(retakeMode)retakeIdx++;
+}
+function nextTypeit(){if(retakeMode){routeRetakeCurrent();return;}loadTypeit();}
+
+// ── ADD WORD ──
+const SUBJECT_CATS={
+  Nouns:['Animals','Appliances','Sports','Body','Family','Food & Drink','Weather','Nature','Professions','Travel','Technology','Home','School','Work','Time','Other'],
+  Verbs:['Daily actions','Movement','Work','Communication','Food & Drink','Thinking','Feelings','Sports','Travel','Other'],
+  Adjectives:['Appearance','Feelings','Size','Quality','Weather','Personality','Other'],
+  Phrases:['Greetings','Travel','Shopping','Emergency','Conversation','Other'],
+  'Adverbs & Idioms':['Adverbs','Idioms','Connectors','Other'],
+  Prepositions:['Place','Time','Reason','Other'],
+  Colors:['Colors'],
+  Numbers:['Numbers']
+};
+let verifiedWord=null;
+
+function syncAddCategory(){
+  const type=document.getElementById('add-type').value;
+  const sel=document.getElementById('add-category');
+  const cats=SUBJECT_CATS[type]||['Other'];
+  sel.innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function cleanDE(x){return x.trim().replace(/\s+/g,' ');}
+function stripArticle(x){return cleanDE(x).replace(/^(der|die|das)\s+/i,'');}
+function detectArticle(x){const m=cleanDE(x).match(/^(der|die|das)\s+/i);return m?m[1].toLowerCase():'';}
+function sameLoose(a,b){return (a||'').toLowerCase().replace(/\s*\/\s*/g,' / ').trim()===(b||'').toLowerCase().replace(/\s*\/\s*/g,' / ').trim();}
+function findKnownByGerman(de){
+  const cleaned=cleanDE(de).toLowerCase();
+  const base=stripArticle(de).toLowerCase();
+  return allWords().find(w=>w.de.toLowerCase()===cleaned||w.b.toLowerCase()===base)||null;
+}
+function findKnownByEnglish(en){
+  const cleaned=(en||'').trim().toLowerCase();
+  if(!cleaned)return null;
+  return allWords().find(w=>w.en.toLowerCase()===cleaned||w.en.toLowerCase().split(' / ').includes(cleaned))||null;
+}
+let autoFillBusy=false;
+function autoFillAddFields(source){
+  if(autoFillBusy)return;
+  const deEl=document.getElementById('add-de'), enEl=document.getElementById('add-en');
+  const de=deEl.value.trim(), en=enEl.value.trim();
+  let found=null;
+  if(source==='de'&&de&&!en)found=findKnownByGerman(de);
+  if(source==='en'&&en&&!de)found=findKnownByEnglish(en);
+  if(!found)return;
+  autoFillBusy=true;
+  deEl.value=found.de;enEl.value=found.en;
+  const typeSel=document.getElementById('add-type');
+  if(found.a&&['der','die','das'].includes(found.a)) typeSel.value='Nouns';
+  else if(['Verbs','Adjectives','Phrases','Adverbs & Idioms','Prepositions','Colors','Numbers'].includes(found.c)) typeSel.value=found.c;
+  syncAddCategory();
+  const catSel=document.getElementById('add-category');
+  if([...catSel.options].some(o=>o.value===found.c))catSel.value=found.c;
+  document.getElementById('add-diff').value=found.d||'easy';
+  document.getElementById('add-level').value=found.l||1;
+  showVerify('ok',`Auto-filled from verified database: “${found.de}” = “${found.en}”. Click Verify & Add to save it as your custom word.`);
+  autoFillBusy=false;
+}
+
+function proofreadWord(de,en,type,cat){
+  let cleanedDE=cleanDE(de), cleanedEN=en.trim();
+  let known=null;
+  if(cleanedDE&&!cleanedEN)known=findKnownByGerman(cleanedDE);
+  if(cleanedEN&&!cleanedDE)known=findKnownByEnglish(cleanedEN);
+  if(known){cleanedDE=known.de;cleanedEN=known.en;}
+  const article=detectArticle(cleanedDE);
+  const base=stripArticle(cleanedDE);
+  known=known||findKnownByGerman(cleanedDE);
+  if(!cleanedDE&&!cleanedEN)return {valid:false,reason:'Please type either the German word or the English meaning.'};
+  if(!cleanedDE||!cleanedEN)return {valid:false,reason:'I can only auto-fill words that already exist in the built-in database. For brand-new words, type both German and English, then I can proofread the format.'};
+  if(type==='Nouns'){
+    if(!article)return {valid:false,reason:'For nouns, write the article too: der, die, or das. Example: der Hund.'};
+    if(base===cleanedDE)return {valid:false,reason:'The noun needs a word after the article.'};
+    if(base[0]!==base[0].toUpperCase())return {valid:false,reason:'German nouns must start with a capital letter. Example: der Hund.'};
+    if(known&&known.a&&known.a!==article)return {valid:false,reason:`Article looks wrong. In the current database it is “${known.de}”.`};
+  }else{
+    if(article)return {valid:false,reason:'Only nouns should have der/die/das. Remove the article for this subject.'};
+  }
+  if(known){
+    if(customWords.some(w=>w.de.toLowerCase()===known.de.toLowerCase()))return {valid:false,reason:'This word is already in your custom database.'};
+    const translationOK=sameLoose(cleanedEN,known.en)||known.en.toLowerCase().includes(cleanedEN.toLowerCase())||cleanedEN.toLowerCase().includes(known.en.toLowerCase());
+    if(!translationOK)return {valid:false,reason:`This German word is real, but the database translation is “${known.en}”. Check your English meaning.`};
+    return {valid:true,correctedDE:known.de,correctedEN:known.en,article:known.a||article,base:known.b||base,reason:'Matched an existing verified word and translation.'};
+  }
+  const germanChars=/^[A-Za-zÄÖÜäöüß\-\s.,!?]+$/;
+  if(!germanChars.test(cleanedDE))return {valid:false,reason:'The German field has unusual characters. Use normal German letters, spaces, hyphens, or punctuation.'};
+  if(cleanedDE.length<2||base.length<2)return {valid:false,reason:'That is too short to verify as a German word.'};
+  return {valid:true,correctedDE: type==='Nouns'?`${article} ${base}`:cleanedDE,correctedEN:cleanedEN,article:type==='Nouns'?article:'',base:base,reason:'Passed the built-in German format checks. Unknown new words cannot be fully dictionary-verified offline, so double-check difficult words with a teacher or dictionary.'};
+}
+
+
+// Offline everyday-frequency estimate for custom words.
+// A pure HTML file cannot search the web by itself, so this uses a built-in common-word heuristic.
+// Later, the PWA/API version can replace this with a live frequency dictionary.
+const VERY_COMMON_DE=['ich','du','er','sie','es','wir','ihr','sein','haben','werden','können','machen','gehen','kommen','sehen','wissen','geben','sagen','müssen','wollen','finden','bleiben','nehmen','gut','schlecht','groß','klein','neu','alt','heute','morgen','jetzt','hallo','danke','bitte','ja','nein'];
+const COMMON_DE=['hund','katze','haus','buch','mann','frau','kind','tag','nacht','wasser','brot','kaffee','tee','essen','trinken','arbeiten','sprechen','lesen','schreiben','fahren','bezahlen','fragen','antworten','lernen','spielen','kaufen','freund','familie','vater','mutter','bruder','schwester'];
+function estimateDifficultyFromFrequency(de,en,type){
+  const base=stripArticle(de).toLowerCase();
+  const clean=cleanDE(de).toLowerCase();
+  if(VERY_COMMON_DE.includes(base)||VERY_COMMON_DE.includes(clean))return 'easy';
+  if(COMMON_DE.includes(base)||COMMON_DE.includes(clean))return 'easy';
+  if(base.length<=7)return 'medium';
+  if(base.length<=12)return 'hard';
+  if(type==='Adverbs & Idioms'||clean.split(' ').length>=3)return 'expert';
+  return 'hard';
+}
+
+function splitBulkLine(line){
+  let raw=(line||'').trim();
+  if(!raw)return null;
+  raw=raw.replace(/^[-•*\d.)\s]+/,'').trim();
+  const seps=[' = ',' - ',' - ',' - ','\t',':',';'];
+  for(const sep of seps){
+    if(raw.includes(sep)){
+      const parts=raw.split(sep).map(x=>x.trim()).filter(Boolean);
+      if(parts.length>=2)return {left:parts[0],right:parts.slice(1).join(' / ')};
+    }
+  }
+  return {left:raw,right:''};
+}
+function guessBulkFields(left,right){
+  let de='',en='',type=document.getElementById('add-type').value;
+  const lKnownDE=findKnownByGerman(left), lKnownEN=findKnownByEnglish(left);
+  const rKnownDE=right?findKnownByGerman(right):null, rKnownEN=right?findKnownByEnglish(right):null;
+  if(lKnownDE){de=lKnownDE.de;en=right||lKnownDE.en;type=(lKnownDE.a?'Nouns':(lKnownDE.subject||lKnownDE.c||type));}
+  else if(lKnownEN){en=lKnownEN.en;de=right||lKnownEN.de;type=(lKnownEN.a?'Nouns':(lKnownEN.subject||lKnownEN.c||type));}
+  else if(rKnownDE){de=rKnownDE.de;en=left||rKnownDE.en;type=(rKnownDE.a?'Nouns':(rKnownDE.subject||rKnownDE.c||type));}
+  else if(rKnownEN){en=rKnownEN.en;de=left||rKnownEN.de;type=(rKnownEN.a?'Nouns':(rKnownEN.subject||rKnownEN.c||type));}
+  else if(right){
+    const leftLooksGerman=/^(der|die|das)\s+/i.test(left)||/[äöüßÄÖÜ]/.test(left)||/^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-\s]+$/.test(left);
+    if(leftLooksGerman){de=left;en=right;}else{en=left;de=right;}
+  }else{
+    de=left;
+  }
+  if(/^(der|die|das)\s+/i.test(de))type='Nouns';
+  return {de,en,type};
+}
+function categoryForWord(type, fallbackCat, de){
+  const known=findKnownByGerman(de);
+  if(known && SUBJECT_CATS[type] && SUBJECT_CATS[type].includes(known.c))return known.c;
+  if(SUBJECT_CATS[type] && SUBJECT_CATS[type].includes(fallbackCat))return fallbackCat;
+  return (SUBJECT_CATS[type]||['Other'])[0];
+}
+function bulkVerifyAndAdd(){
+  const box=document.getElementById('bulk-words');
+  const raw=box.value.trim();
+  if(!raw){showVerify('err','Paste words into the bulk box first.');return;}
+  const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const fallbackCat=document.getElementById('add-category').value || 'Other';
+  const fallbackLevel=parseInt(document.getElementById('add-level').value)||1;
+  let added=[], skipped=[];
+  lines.forEach((line,idx)=>{
+    const parsed=splitBulkLine(line);
+    if(!parsed)return;
+    const g=guessBulkFields(parsed.left,parsed.right);
+    const cat=categoryForWord(g.type,fallbackCat,g.de);
+    const res=proofreadWord(g.de,g.en,g.type,cat);
+    if(!res.valid){skipped.push(`Line ${idx+1}: ${line} - ${res.reason}`);return;}
+    const diff=estimateDifficultyFromFrequency(res.correctedDE,res.correctedEN,g.type);
+    const word={de:res.correctedDE,en:res.correctedEN,b:res.base,a:res.article,d:diff,c:cat,l:fallbackLevel,subject:g.type};
+    if(customWords.some(w=>w.de.toLowerCase()===word.de.toLowerCase()) || added.some(w=>w.de.toLowerCase()===word.de.toLowerCase())){
+      skipped.push(`Line ${idx+1}: ${line} - already in your custom database or duplicate in this paste.`);return;
+    }
+    customWords.push(word);added.push(word);saveCustomWords();
+  });
+  renderCustomWords();fillCats();fillTypeCats();
+  if(added.length){box.value='';}
+  const vr=document.getElementById('verify-result');
+  vr.style.display='';vr.className='verify-result '+(added.length?'ok':'err');
+  const addedList=added.slice(0,12).map(w=>`<li>OK ${w.de} = ${w.en}</li>`).join('');
+  const skippedList=skipped.slice(0,10).map(x=>`<li>Wrong ${x}</li>`).join('');
+  vr.innerHTML=`<b>Bulk add complete:</b> ${added.length} added, ${skipped.length} skipped, ${duplicates.length} duplicates.`+
+    (addedList?`<div class="bulk-summary"><b>Added</b><ul>${addedList}</ul>${added.length>12?`<div>...and ${added.length-12} more.</div>`:''}</div>`:'')+
+    (skippedList?`<div class="bulk-summary"><b>Skipped</b><ul>${skippedList}</ul>${skipped.length>10?`<div>...and ${skipped.length-10} more.</div>`:''}</div>`:'')+
+    (duplicates.length?`<div class="bulk-summary"><b>Duplicates</b><ul>${duplicates.slice(0,10).map(x=>`<li>${x}</li>`).join('')}</ul>${duplicates.length>10?`<div>...and ${duplicates.length-10} more.</div>`:''}</div>`:'');
+}
+
+function verifyAndAdd(){
+  const de=document.getElementById('add-de').value.trim();
+  const en=document.getElementById('add-en').value.trim();
+  const type=document.getElementById('add-type').value;
+  const cat=document.getElementById('add-category').value || (SUBJECT_CATS[type]||['Other'])[0];
+  const result=proofreadWord(de,en,type,cat);
+  if(!result.valid){verifiedWord=null;showVerify('err','Wrong Not added - '+result.reason);return;}
+  const suggestedDiff=estimateDifficultyFromFrequency(result.correctedDE,result.correctedEN,type);
+  document.getElementById('add-diff').value=suggestedDiff;
+  verifiedWord={de:result.correctedDE,en:result.correctedEN,b:result.base,a:result.article,d:suggestedDiff,c:cat,l:parseInt(document.getElementById('add-level').value),subject:type};
+  showVerify('ok',`OK Looks good: “${verifiedWord.de}” = “${verifiedWord.en}”. Difficulty suggested from everyday-frequency estimate: ${DL[suggestedDiff]}. ${result.reason} - click “Add to database” to confirm.`);
+  document.getElementById('verify-result').innerHTML+=`<br><button class="abtn pri" style="margin-top:8px" onclick="confirmAdd()">Add to database</button>`;
+}
+function showVerify(type,msg){
+  const vr=document.getElementById('verify-result');
+  vr.style.display='';vr.className='verify-result '+type;vr.textContent=msg;
+}
+function confirmAdd(){
+  if(!verifiedWord)return;
+  if(customWords.some(w=>w.de.toLowerCase()===verifiedWord.de.toLowerCase())){showVerify('err','This word is already in your custom database.');return;}
+  customWords.push(verifiedWord);saveCustomWords();
+  document.getElementById('add-de').value='';
+  document.getElementById('add-en').value='';
+  verifiedWord=null;
+  renderCustomWords();
+  fillCats();fillTypeCats();
+  showVerify('ok','Word added! It is now available in quiz mode and the subject/category typing test.');
+}
+function renderCustomWords(){
+  const sec=document.getElementById('custom-words-section');
+  if(!customWords.length){sec.style.display='none';return;}
+  sec.style.display='';
+  document.getElementById('custom-count').textContent=customWords.length+' word'+(customWords.length===1?'':'s');
+  document.getElementById('custom-list').innerHTML=customWords.map((w,i)=>`<div class="cw-item"><div style="flex:1"><span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${w.de}</span><span style="font-size:11px;color:var(--color-text-secondary);margin-left:8px">${w.en}</span></div><span class="cw-badge">${w.subject||w.c}</span><span class="cw-badge">${w.c}</span><button class="rmb" onclick="removeCustom(${i})" style="margin-left:6px">x</button></div>`).join('');
+}
+function removeCustom(i){customWords.splice(i,1);saveCustomWords();renderCustomWords();fillCats();fillTypeCats();}
+
+syncAddCategory();
+function switchTab(t,silent){
+  tab=t;
+  ['tab-mc','tab-type','tab-add','tab-mis'].forEach((id,i)=>{
+    document.getElementById(id).classList.toggle('active',t===(['multiple-choice','type-it','add-word','mistakes'])[i]);
+  });
+  document.getElementById('quiz-panel').style.display=t==='multiple-choice'?'':'none';
+  document.getElementById('type-panel').style.display=t==='type-it'?'':'none';
+  document.getElementById('add-panel').style.display=t==='add-word'?'':'none';
+  document.getElementById('mistakes-panel').style.display=t==='mistakes'?'':'none';
+  if(t==='mistakes'){renderMistakes();return;}
+  if(t==='type-it'){fillTypeCats();if(!silent)loadTypeit();return;}
+  if(t==='add-word'){renderCustomWords();return;}
+  if(!silent){resetAsked();resetSess();loadQ();}
+}
+
+
+
+// ── MISTAKE-TAB ONLY RETAKE FLOW (v18) ──
+// Mistake retakes now stay inside the Mistakes tab. Correct answers are removed.
+// Wrong answers stay in the Mistakes list so the learner can press Retake all again.
+let mAnswered=false;
+function showMistakeWellDone(){
+  retakeMode=false;retakeQ=[];retakeIdx=0;mAnswered=false;
+  const list=document.getElementById('mlist');
+  list.innerHTML='<div class="lc"><div class="lcicon"></div><div class="lctitle">Well done!</div><div class="lcsub">You answered all mistake questions correctly. Your mistake tab is now clear.</div></div>';
+  updBadge();
+}
+function finishMistakeRetake(){
+  retakeMode=false;retakeQ=[];retakeIdx=0;mAnswered=false;
+  const remaining=Object.keys(mistakes).length;
+  if(!remaining){showMistakeWellDone();return;}
+  renderMistakes();
+  const list=document.getElementById('mlist');
+  list.insertAdjacentHTML('afterbegin',`<div class="fb info" style="visibility:visible;margin-bottom:.7rem">Retake finished. ${remaining} mistake${remaining===1?'':'s'} still need practice. Press Retake all again when ready.</div>`);
+}
+function startRetake(){
+  const keys=Object.keys(mistakes);if(!keys.length)return;
+  retakeQ=keys.map(k=>Object.assign({key:k},mistakes[k])).sort(()=>Math.random()-.5);
+  retakeIdx=0;retakeMode=true;mAnswered=false;
+  switchTab('mistakes',true);
+  renderMistakeRetakeCard();
+}
+function escapeHTML(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}
+function markRetakeCorrect(k){delete mistakes[k];updBadge();const n=Object.keys(mistakes).length;document.getElementById('mtitle').textContent=n?`Your mistakes (${n} word${n===1?'':'s'})`:'Your mistakes';}
+function renderMistakeRetakeCard(){
+  const list=document.getElementById('mlist');
+  if(!retakeMode||retakeIdx>=retakeQ.length){finishMistakeRetake();return;}
+  const item=retakeQ[retakeIdx];
+  const w=item.word, mode=item.mode||'mc', dir=item.dir||'de-to-en';
+  mAnswered=false;
+  const kind=mode==='type'?'Type-it':'Multiple choice';
+  const direction=dir==='en-to-de'?'EN to DE':'DE to EN';
+  let html=`<div class="rtban" style="display:flex"><span>Mistake retake: ${retakeIdx+1} / ${retakeQ.length} - ${kind} - ${direction}</span><button onclick="finishMistakeRetake()">Stop</button></div>`;
+  if(mode==='mc'){
+    const field=dir==='de-to-en'?'en':'de';
+    const prompt=dir==='de-to-en'?w.de:w.en;
+    const correct=dir==='de-to-en'?w.en:w.de;
+    const opts=[correct,...distract(w,field)].sort(()=>Math.random()-.5);
+    window.mRetakeOpts=opts; window.mRetakeCorrect=correct;
+    html+=`<div class="card"><div class="wl">${dir==='de-to-en'?'What does this German word mean?':'How do you say this in German?'}</div><div class="wd">${escapeHTML(prompt)}</div><div class="ws">${escapeHTML(w.c)}${w.l?' - Level '+w.l:''}</div></div><p class="hint">Choose the correct answer</p><div class="ogrid" id="mretake-opts">${opts.map((o,i)=>`<button class="ob" onclick="chkMistakeMC(this, ${i})">${escapeHTML(o)}</button>`).join('')}</div><div class="fb hidden" id="mretake-fb"></div><button class="nxt" id="mretake-next" onclick="nextMistakeRetake()" style="display:none">Next mistake</button>`;
+  }else{
+    const prompt=dir==='en-to-de'?w.en:w.de;
+    const isNoun=!!(w.a&&['der','die','das'].includes(w.a));
+    html+=`<div class="type-card"><div class="wl">${dir==='en-to-de'?'Translate to German':'Translate to English'}</div><div class="type-word">${prompt}</div><div class="type-hint">${dir==='en-to-de'?(isNoun?'Type article + noun, e.g. der Hund':'Type the German word only - no article needed'):'Type the English meaning'}</div></div><div class="irow"><input type="text" id="mretake-input" placeholder="${dir==='en-to-de'?(isNoun?'e.g. der Hund':'German word...'):'English meaning...'}" onkeydown="if(event.key==='Enter')chkMistakeType()"/><button class="sbtn" onclick="chkMistakeType()">Check</button></div><div class="fb hidden" id="mretake-fb"></div><button class="nxt" id="mretake-next" onclick="nextMistakeRetake()" style="display:none">Next mistake</button>`;
+  }
+  list.innerHTML=html;
+  const inp=document.getElementById('mretake-input');if(inp)inp.focus();
+}
+function chkMistakeMC(btn,optIndex){
+  if(mAnswered)return;mAnswered=true;
+  const chosen=(window.mRetakeOpts||[])[optIndex];
+  const correct=window.mRetakeCorrect;
+  const item=retakeQ[retakeIdx];
+  document.querySelectorAll('#mretake-opts .ob').forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('correct');});
+  const ok=chosen===correct;if(!ok)btn.classList.add('wrong');
+  if(ok)markRetakeCorrect(item.key); else addMistake(item.word,item.mode,item.dir);
+  const fb=document.getElementById('mretake-fb');
+  fb.textContent=ok?'OK Correct - removed from Mistakes.':'Wrong Still wrong - it will stay in Mistakes. Correct: '+correct;
+  fb.className='fb '+(ok?'correct':'wrong');
+  document.getElementById('mretake-next').style.display='block';
+}
+function chkMistakeType(){
+  if(mAnswered)return;
+  const item=retakeQ[retakeIdx], w=item.word, dir=item.dir||'en-to-de';
+  const inp=document.getElementById('mretake-input');
+  const raw=inp.value.trim();if(!raw)return;
+  mAnswered=true;
+  const isNoun=!!(w.a&&['der','die','das'].includes(w.a));
+  let ok=false;
+  if(dir==='en-to-de'){
+    const typed=normalizeGermanAnswer(raw), correctFull=normalizeGermanAnswer(w.de), correctBase=normalizeGermanAnswer(w.b);
+    ok=isNoun ? typed===correctFull : (typed===correctBase || typed===correctFull);
+  }else{
+    const typed=normalizeEnglishAnswer(raw), correct=normalizeEnglishAnswer(w.en);
+    ok=typed===correct || correct.split(' ').includes(typed) || typed.includes(correct);
+  }
+  inp.className=ok?'correct':'wrong';
+  if(ok)markRetakeCorrect(item.key); else addMistake(w,item.mode,item.dir);
+  const fb=document.getElementById('mretake-fb');
+  const correctText=dir==='en-to-de'?w.de:w.en;
+  fb.textContent=ok?'OK Correct - removed from Mistakes.':'Wrong Still wrong - it will stay in Mistakes. Correct: '+correctText;
+  fb.className='fb '+(ok?'correct':'wrong');
+  document.getElementById('mretake-next').style.display='block';
+}
+function nextMistakeRetake(){retakeIdx++;renderMistakeRetakeCard();}
+function exitRetake(){finishMistakeRetake();}
+
+function bootApp(){
+  try{
+    document.getElementById('quiz-dir').value=quizDir;
+    document.getElementById('type-dir').value=typeDir;
+    fillCats();
+    syncAddCategory();
+    fillTypeCats();
+    renderBar();
+    resetSess();
+    loadQ();
+    updStats();
+    updBadge();
+  }catch(e){
+    console.error('Rufino boot error', e);
+    const sel=document.getElementById('cat-sel');
+    if(sel && !sel.options.length){sel.innerHTML='<option value="All">All</option><option value="Nouns">Nouns</option><option value="Verbs">Verbs</option><option value="Adjectives">Adjectives</option><option value="Animals">Animals</option><option value="Sports">Sports</option><option value="Food & Drink">Food & Drink</option><option value="Family">Family</option><option value="Body">Body</option><option value="Technology">Technology</option><option value="Travel">Travel</option><option value="Weather">Weather</option><option value="Nature">Nature</option><option value="Greetings">Greetings</option><option value="Time">Time</option><option value="Professions">Professions</option><option value="Colors">Colors</option><option value="Numbers">Numbers</option><option value="Phrases">Phrases</option><option value="Adverbs & Idioms">Adverbs & Idioms</option><option value="Prepositions">Prepositions</option><option value="Appliances">Appliances</option>';sel.value='All';}
+  }
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bootApp,{once:true});}else{bootApp();}
+window.addEventListener('pageshow',()=>{const sel=document.getElementById('cat-sel');if(sel && !sel.value){fillCats();} forceFirstQuestionIfNeeded();});
+
+/* v25 emergency iPhone boot safety: if Safari/preview delays rendering, force the first question visible. */
+function forceFirstQuestionIfNeeded(){
+  try{
+    const wdisp=document.getElementById('wdisp');
+    const poolEl=document.getElementById('poolc');
+    const catSel=document.getElementById('cat-sel');
+    if(catSel && !catSel.options.length){fillCats();}
+    if(catSel && !catSel.value){catSel.value='All';cat='All';}
+    if(!wdisp)return;
+    const missing=!wdisp.textContent || wdisp.textContent.trim()==='...' || wdisp.textContent.trim()==='…';
+    if(missing){
+      resetAsked();
+      resetSess();
+      loadQ();
+      updStats();
+    }
+    const stillMissing=!wdisp.textContent || wdisp.textContent.trim()==='...' || wdisp.textContent.trim()==='…';
+    if(stillMissing){
+      const fallback=(typeof VOCAB!=='undefined' && VOCAB.find(x=>x.d==='easy'&&x.c==='Nouns'&&x.l===1)) || (typeof VOCAB!=='undefined' && VOCAB[0]);
+      if(fallback){
+        word=fallback; answered=false; diff='easy'; cat='Nouns'; level=1; quizDir='de-to-en';
+        document.getElementById('quiz-dir').value='de-to-en';
+        document.getElementById('diff-sel').value='easy';
+        fillCats(); document.getElementById('cat-sel').value='Nouns';
+        document.getElementById('qcontent').style.display='';
+        document.getElementById('nowords').style.display='none';
+        document.getElementById('wlbl').textContent='What does this German word mean?';
+        wdisp.textContent=fallback.de;
+        document.getElementById('wsub').textContent=fallback.c+' - Level '+fallback.l;
+        const con=document.getElementById('opts'); con.innerHTML='';
+        [fallback.en,...distract(fallback,'en')].sort(()=>Math.random()-.5).forEach(o=>{const b=document.createElement('button');b.className='ob';b.textContent=o;b.onclick=()=>chkOpt(b,o,fallback.en);con.appendChild(b);});
+        if(poolEl)poolEl.textContent=eligibleQuizWords('easy','Nouns',1).length;
+      }
+    }
+  }catch(e){console.error('Rufino v25 force boot error',e);}
+}
+setTimeout(forceFirstQuestionIfNeeded,50);
+setTimeout(forceFirstQuestionIfNeeded,350);
+window.addEventListener('load',forceFirstQuestionIfNeeded,{once:true});
+
+</script>
+
+</body>
+</html>
